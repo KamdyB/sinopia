@@ -1315,3 +1315,62 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+
+/* Sinopia reading-first polish: clear hierarchy, calm contrast, touch-friendly controls. */
+:root {
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --canvas: #F4F0E7; --surface: #fbf8f1; --surface-alt: #ebe5d9; --card: #fbf8f1;
+  --ink: #171916; --ink-strong: #171916; --muted: #555d54;
+  --line: rgba(23,25,22,.16); --line-strong: rgba(23,25,22,.3);
+  --red: #a3435f; --primary: #a3435f; --accent: #a3435f; --accent-soft: #f1e2e5;
+  --forest: #243B2E; --radius: 14px;
+}
+:root[data-theme="dark"] {
+  --canvas: #171e19; --surface: #202a23; --surface-alt: #29352c; --card: #202a23;
+  --ink: #f1eee5; --ink-strong: #f7f3e9; --muted: #c2c9bd;
+  --line: rgba(241,238,229,.17); --line-strong: rgba(241,238,229,.32);
+  --red: #d58a9e; --primary: #b96980; --accent: #d58a9e; --accent-soft: #382a30;
+  --forest: #c6d4c7;
+}
+html { background:var(--canvas); color:var(--ink); }
+body { font-family:var(--font-body); font-size:16px; line-height:1.65; letter-spacing:0; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,h4,.display-title,.section-title,.panel-title,.checkin h1,.history-chart h3,.player-detail h3 {
+  font-family:var(--font-display); font-weight:500; line-height:1.16; letter-spacing:-.025em; color:var(--ink-strong);
+}
+h1 { font-size:clamp(2rem,5vw,3.25rem); }
+h2 { font-size:clamp(1.45rem,3vw,2rem); }
+p,li,label,input,select,textarea { line-height:1.6; }
+.page { max-width:1160px; }
+.panel,.register-panel,.checkin { border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:0 8px 24px rgba(23,25,22,.045); }
+.panel { padding:clamp(1rem,2.5vw,1.5rem); }
+.eyebrow,.metric-block__label,.field-group__label,.status-table__head,.team-type { font-family:var(--font-body); font-weight:700; letter-spacing:.075em; }
+.empty-note,.disclaimer,.chart-note,.player-detail__meta,.checkin__sub,.status-row__why { color:var(--muted); }
+.athlete-row,.status-row,.history-list li,.field-group { border-color:var(--line); }
+input,select,textarea,.field-group input[type="text"],.field-group input[type="number"],.field-group input[type="date"] {
+  min-height:46px; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); border-radius:12px;
+}
+button,a,input,select,textarea,summary { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+a { color:var(--red); text-underline-offset:.18em; }
+.app-nav { min-height:70px; background:rgba(244,240,231,.97); border-bottom:1px solid var(--line); }
+:root[data-theme="dark"] .app-nav { background:rgba(23,30,25,.97); }
+.app-nav__brand img { width:148px; max-height:44px; }
+.record-btn,.checkin__submit { min-height:50px; border-radius:12px; font-weight:700; }
+.checkin { max-width:580px; }
+.checkin__question { padding-block:1rem; }
+.checkin__question legend { line-height:1.5; }
+.checkin__pick { min-height:48px; }
+.metric { line-height:1; }
+.chart-note { font-size:.82rem; }
+@media(max-width:600px) {
+ body { font-size:16px; }
+ .page { padding:1rem; padding-bottom:max(1.5rem,env(safe-area-inset-bottom)); }
+ .panel { padding:1rem; }
+ .display-title { font-size:clamp(2rem,9vw,2.8rem); }
+ .app-nav { padding-inline:1rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}

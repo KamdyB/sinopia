@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" role="img" aria-label="Sinopia">
+<g transform="translate(0 2) scale(1.35)">
+<path d="M46 13C38 4 20 6 20 18C20 30 44 27 44 40C44 51 28 55 16 48" fill="none" stroke="#a3435f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<defs><clipPath id="bc"><circle cx="16" cy="48" r="9"/></clipPath></defs>
+<circle cx="16" cy="48" r="9" fill="#F4F0E7"/>
+<g clip-path="url(#bc)" fill="#171916"><circle cx="24.31" cy="52.80" r="3.1"/><circle cx="16.00" cy="57.60" r="3.1"/><circle cx="7.69" cy="52.80" r="3.1"/><circle cx="7.69" cy="43.20" r="3.1"/><circle cx="16.00" cy="38.40" r="3.1"/><circle cx="24.31" cy="43.20" r="3.1"/></g>
+<path d="M18.77 49.60L21.72 51.30M16.00 51.20L16.00 54.60M13.23 49.60L10.28 51.30M13.23 46.40L10.28 44.70M16.00 44.80L16.00 41.40M18.77 46.40L21.72 44.70" stroke="#171916" stroke-width="1" stroke-linecap="round" fill="none"/>
+<path d="M18.77 49.60L16.00 51.20L13.23 49.60L13.23 46.40L16.00 44.80L18.77 46.40Z" fill="#171916"/>
+<circle cx="16" cy="48" r="9" fill="none" stroke="#171916" stroke-width="1.3"/>
+<path d="M16.99 36.64A11.4 11.4 0 0 1 27.40 48.00" fill="none" stroke="#171916" stroke-width="1.3" stroke-linecap="round"/>
+</g>
+<text x="96" y="62" font-family="Syntage, Georgia, serif" font-size="50" letter-spacing="-1" fill="#171916">Sinopia</text>
+</svg>

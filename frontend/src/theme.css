@@ -1244,3 +1244,74 @@ h1, h2, h3, .display-title, .section-title, .panel-title {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Sinopia reading-first visual pass: calm contrast, generous type, clear hierarchy. */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --canvas: #F4F0E7; --surface: #fbf8f1; --surface-alt: #ebe5d9; --card: #fbf8f1;
+  --ink: #171916; --ink-strong: #171916; --muted: #5d6259;
+  --line: rgba(23,25,22,.16); --line-strong: rgba(23,25,22,.28);
+  --red: #a3435f; --primary: #a3435f; --accent: #a3435f; --accent-soft: #f1e2e5;
+  --focus: #a3435f; --team-accent: #a3435f; --team-soft: #f1e2e5;
+  --stable: #426b4b; --stable-text: #31583b; --watch: #8a641e; --watch-text: #765317;
+  --elevated: #a3435f; --elevated-text: #963d57;
+}
+:root[data-team="girls"] { --team-accent:#d9708f; --team-soft:#f8e5eb; --focus:#a3435f; }
+:root[data-team="boys"] { --team-accent:#4f86c6; --team-soft:#e5edf7; --focus:#315f97; }
+:root[data-team="mixed"] { --team-accent:#d9a521; --team-soft:#f5edcf; --focus:#8c6815; }
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --canvas:#171e19; --surface:#202a23; --surface-alt:#29352c; --card:#202a23;
+  --ink:#f1eee5; --ink-strong:#f7f3e9; --muted:#bdc4b9;
+  --line:rgba(241,238,229,.16); --line-strong:rgba(241,238,229,.28);
+  --red:#d58a9e; --primary:#b96980; --accent:#d58a9e; --accent-soft:#382a30;
+  --focus:#e0a1b2; --team-accent:#d58a9e; --team-soft:#382a30;
+  --stable:#8fbd91; --stable-text:#a8d1a8; --watch:#e2bd72; --watch-text:#e2bd72;
+  --elevated:#d58a9e; --elevated-text:#e4a4b5;
+}
+:root[data-theme="dark"][data-team="girls"] { --team-accent:#e39bb0; --team-soft:#382a30; --focus:#e39bb0; }
+:root[data-theme="dark"][data-team="boys"] { --team-accent:#8db7e7; --team-soft:#26384b; --focus:#8db7e7; }
+:root[data-theme="dark"][data-team="mixed"] { --team-accent:#e8c66f; --team-soft:#40391f; --focus:#e8c66f; }
+
+html { background:var(--canvas); color:var(--ink); }
+body { font-family:var(--font-body); font-size:16px; line-height:1.65; letter-spacing:0; }
+h1,h2,h3,.display-title,.section-title,.panel-title,.checkin h1,.history-chart h3,.player-detail h3 {
+  font-family:var(--font-display); font-weight:500; letter-spacing:-.025em;
+}
+.display-title { font-size:clamp(2.25rem,5.2vw,4rem); line-height:1.08; max-width:18ch; }
+.section-title { font-size:clamp(1.55rem,2.6vw,2.1rem); line-height:1.16; }
+.eyebrow,.metric-block__label,.field-group__label,.status-table__head { font-family:var(--font-body); font-weight:700; letter-spacing:.09em; }
+.panel,.checkin,.register-panel { background:var(--surface); border-color:var(--line); border-radius:14px; }
+.page { max-width:1200px; }
+.empty-note,.disclaimer,.chart-note,.player-detail__meta,.checkin__sub { color:var(--muted); line-height:1.65; }
+.athlete-row,.status-row,.history-list li,.field-group { border-color:var(--line); }
+input,select,textarea,.field-group input[type="text"],.field-group input[type="number"],.field-group input[type="date"] {
+  min-height:46px; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:12px;
+}
+button,a,input,select,textarea,summary { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {
+  outline:3px solid var(--focus); outline-offset:3px;
+}
+::selection { background:rgba(163,67,95,.24); color:var(--ink); }
+.app-nav { background:rgba(244,240,231,.96); }
+:root[data-theme="dark"] .app-nav { background:rgba(23,30,25,.96); }
+.record-btn,.checkin__submit { min-height:48px; border-radius:12px; }
+@media (max-width:600px) {
+  body { font-size:16px; }
+  .page { padding:1rem; padding-bottom:max(1.5rem,env(safe-area-inset-bottom)); }
+  .panel { padding:1rem; }
+  .display-title { font-size:clamp(2rem,9vw,2.8rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+}

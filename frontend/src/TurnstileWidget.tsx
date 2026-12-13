@@ -16,6 +16,7 @@ declare global {
 }
 
 const SCRIPT_ID = "sinopia-turnstile-script";
+const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 export function TurnstileWidget({ action, onToken }: {
   action: "login" | "delete_account";
@@ -24,84 +25,118 @@ export function TurnstileWidget({ action, onToken }: {
   const hostRef = useRef<HTMLDivElement>(null);
   const callbackRef = useRef(onToken);
   const [error, setError] = useState<string | null>(null);
-  const [retryKey, setRetryKey] = useState(0);
+  const [verified, setVerified] = useState(false);
+  const [retryVersion, setRetryVersion] = useState(0);
   callbackRef.current = onToken;
 
   useEffect(() => {
-    const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+    const sitekey = (import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined)?.trim();
+    setError(null);
+    setVerified(false);
+
     if (!sitekey) {
-      setError("Bot protection is not configured for this deployment.");
       callbackRef.current(null);
+      setError("Bot protection is not configured on this deployment. The site owner must set VITE_TURNSTILE_SITE_KEY in the coach app's Vercel environment and redeploy.");
       return;
     }
+
     let cancelled = false;
     let widgetId: string | null = null;
-    const render = () => {
+    let script: HTMLScriptElement | null = null;
+    let timeoutId: number | undefined;
+
+    const clearTimeoutIfNeeded = () => {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+
+    const fail = (message: string) => {
+      if (cancelled) return;
+      callbackRef.current(null);
+      setVerified(false);
+      setError(message);
+      if (script) script.dataset.sinopiaFailed = "true";
+      clearTimeoutIfNeeded();
+    };
+
+    const renderWidget = () => {
       if (cancelled || !hostRef.current || !window.turnstile || widgetId) return;
+      clearTimeoutIfNeeded();
       try {
         widgetId = window.turnstile.render(hostRef.current, {
           sitekey,
           action,
-          callback: (token) => { setError(null); callbackRef.current(token); },
-          "expired-callback": () => { callbackRef.current(null); setError("Bot check expired. Complete it again."); },
-          "error-callback": () => { callbackRef.current(null); setError("Bot check could not load. Try again."); },
-          theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+          callback: (token) => {
+            setError(null);
+            setVerified(Boolean(token));
+            callbackRef.current(token || null);
+          },
+          "expired-callback": () => {
+            setVerified(false);
+            callbackRef.current(null);
+            setError("The bot check expired. Complete it again before signing in.");
+          },
+          "error-callback": () => fail("Cloudflare could not complete the bot check. Check your connection or Turnstile site-key/domain settings, then retry."),
+          theme: "auto",
         });
       } catch {
-        callbackRef.current(null);
-        setError("Bot check could not start. Try again.");
+        fail("Cloudflare's bot check could not start. Retry, and check the Turnstile site-key/domain settings if it persists.");
       }
     };
-    let existing = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
-    if (existing?.dataset.failed === "true" && !window.turnstile) {
-      existing.remove();
-      existing = null;
-    }
-    if (window.turnstile) render();
-    else if (existing) {
-      const onLoad = () => {
-        existing?.removeEventListener("error", onError);
-        render();
-        if (!window.turnstile) {
-          callbackRef.current(null);
-          setError("Bot check could not load. Try again.");
-        }
-      };
-      const onError = () => {
-        existing?.removeEventListener("load", onLoad);
-        callbackRef.current(null);
-        setError("Bot check could not load. Try again.");
-      };
-      existing.addEventListener("load", onLoad, { once: true });
-      existing.addEventListener("error", onError, { once: true });
+
+    const handleLoad = () => {
+      if (window.turnstile) renderWidget();
+      else fail("Cloudflare's script loaded without its widget API. Check network blocking, content-security settings, or retry.");
+    };
+    const handleError = () => fail("Cloudflare's bot-check script could not load. Check your connection, content blockers, and the coach app's security settings.");
+
+    const existing = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+    if (existing?.dataset.sinopiaFailed === "true") existing.remove();
+
+    if (window.turnstile) {
+      renderWidget();
     } else {
-      const script = document.createElement("script");
-      script.id = SCRIPT_ID;
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      script.defer = true;
-      script.onload = render;
-      script.onerror = () => {
-        script.dataset.failed = "true";
-        callbackRef.current(null);
-        setError("Bot check could not load. Try again.");
-      };
-      document.head.appendChild(script);
+      script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+      const shouldAppend = !script;
+      if (!script) {
+        script = document.createElement("script");
+        script.id = SCRIPT_ID;
+        script.src = SCRIPT_URL;
+        script.async = true;
+        script.defer = true;
+      }
+      // Attach listeners before appending so a fast cached response cannot race past them.
+      script.addEventListener("load", handleLoad, { once: true });
+      script.addEventListener("error", handleError, { once: true });
+      if (shouldAppend) document.head.appendChild(script);
+      timeoutId = window.setTimeout(() => {
+        if (!window.turnstile) fail("Cloudflare's bot check did not finish loading. Retry or check whether your browser/network blocks challenges.cloudflare.com.");
+      }, 12000);
     }
+
     return () => {
       cancelled = true;
+      clearTimeoutIfNeeded();
+      script?.removeEventListener("load", handleLoad);
+      script?.removeEventListener("error", handleError);
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
     };
-  }, [action, retryKey]);
+  }, [action, retryVersion]);
 
-  return <div className="turnstile-check">
-    <div ref={hostRef} />
-    {error && <div className="turnstile-error" role="alert">
-      <p className="form-error">{error}</p>
-      <button type="button" className="copy-link turnstile-retry" onClick={() => {
-        setError(null);
-        setRetryKey((key) => key + 1);
-      }}>Try again</button>
-    </div>}
-  </div>;
+  return (
+    <div className="turnstile-check" aria-label="Bot protection">
+      <p className="turnstile-check__label">A quick security check</p>
+      <div ref={hostRef} className="turnstile-check__widget" />
+      {verified && <p className="turnstile-check__status" role="status">Security check complete.</p>}
+      {error && (
+        <div className="turnstile-check__error" role="alert">
+          <p className="form-error">{error}</p>
+          {!error.includes("VITE_TURNSTILE_SITE_KEY") && (
+            <button type="button" className="copy-link" onClick={() => setRetryVersion((version) => version + 1)}>
+              Retry security check
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }

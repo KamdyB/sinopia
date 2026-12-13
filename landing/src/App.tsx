@@ -33,7 +33,12 @@ function SiloBall() {
     window.addEventListener("resize", update);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
-  return <button type="button" className="silo-ball" style={{ top: `calc(22vh + ${progress * 54}vh)` }} aria-label="Silo, Sinopia’s football companion. Back to top" title="I’m Silo. Tap to head back up." onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
+  return <>
+    <svg className="silo-trail" viewBox="0 0 56 720" preserveAspectRatio="none" aria-hidden="true">
+      <path className="silo-trail__base" d="M28 0 C2 72 54 116 28 180 S2 288 28 360 S54 468 28 540 S2 648 28 720" />
+      <path className="silo-trail__progress" pathLength="1000" strokeDasharray="1000" strokeDashoffset={1000 * (1 - progress)} d="M28 0 C2 72 54 116 28 180 S2 288 28 360 S54 468 28 540 S2 648 28 720" />
+    </svg>
+    <button type="button" className="silo-ball" style={{ top: `calc(16vh + ${progress * 68}vh)` }} aria-label="Silo, Sinopia’s football companion. Back to top" title="I’m Silo. Tap to head back up." onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <defs><radialGradient id="silo-shell" cx="28%" cy="20%" r="80%"><stop offset="0" stopColor="#fffdf5"/><stop offset=".46" stopColor="#f2e6d4"/><stop offset=".8" stopColor="#d4bca4"/><stop offset="1" stopColor="#9e8069"/></radialGradient></defs>
       <circle cx="50" cy="50" r="45" fill="url(#silo-shell)" stroke="#fff5e7" strokeWidth="2"/>
@@ -41,7 +46,8 @@ function SiloBall() {
       <ellipse cx="43" cy="48" rx="3.4" ry="5" fill="#30231d"/><ellipse cx="57" cy="48" rx="3.4" ry="5" fill="#30231d"/><path d="M43 63q7 7 14 0" fill="none" stroke="#9a6048" strokeWidth="2.5" strokeLinecap="round"/>
       <path d="M20 24A39 39 0 0 1 56 12" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".8"/>
     </svg><span className="silo-ball__name">Silo</span>
-  </button>;
+    </button>
+  </>;
 }
 
 function PitchMark() {

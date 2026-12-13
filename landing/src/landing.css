@@ -422,3 +422,13 @@ body { background: var(--paper); }
  .visual__ball,.visual__dust { animation:none!important; }
  .workflow-card:hover { transform:none; }
 }
+
+
+/* The season line is a persistent scroll landmark; Silo travels along it. */
+.silo-trail { position:fixed; z-index:38; pointer-events:none; top:16vh; right:25px; width:56px; height:68vh; overflow:visible; opacity:.78; }
+.silo-trail path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.silo-trail__base { stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 8; }
+.silo-trail__progress { stroke:var(--primary); stroke-width:2.5; transition:stroke-dashoffset .12s linear; }
+.silo-ball { right:18px; }
+@media(max-width:700px) { .silo-trail { right:11px; width:48px; opacity:.55; } .silo-ball { right:5px; } }
+@media(prefers-reduced-motion:reduce) { .silo-trail__progress { transition:none; } }

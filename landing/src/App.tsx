@@ -106,20 +106,20 @@ export default function App() {
         <section className="hero">
           <div className="hero__copy">
             <p className="eyebrow enter enter--one"><span className="eyebrow__dot" /> For the people building the game</p>
-            <h1 className="enter enter--two">Better records.<br /><em>More informed</em> coaching.</h1>
-            <p className="hero-sub enter enter--three">A calmer way to keep training sessions, athlete check-ins and workload history in one place, built for grassroots sport.</p>
+            <h1 className="enter enter--two">Every athlete<br />has a <em>normal.</em><br />Sinopia draws it.</h1>
+            <p className="hero-sub enter enter--three">A calmer way to understand training over time. Keep sessions, athlete check-ins and workload history together, so coaches can notice patterns and make room for better conversations.</p>
             <div className="hero-cta enter enter--four">
-              <a className="btn btn--primary btn--lg" href={SIGN_UP_URL}>Get started</a>
+              <a className="btn btn--primary btn--lg" href={SIGN_UP_URL}>Start your team notebook <span aria-hidden="true">↗</span></a>
               <a className="text-link" href="#how">See how it works</a>
             </div>
             <p className="hero-note enter enter--four">Made for real teams, on the devices they already have.</p>
             <p className="silo-intro enter enter--four"><span aria-hidden="true">●</span> I’m Silo, your little match-day companion. Ready when you are.</p>
           </div>
           <div className="hero__visual enter enter--three" aria-label="Illustrated football pitch at night">
-            <div className="visual__halo" />
+            <div className="visual__halo" /><div className="visual__dust visual__dust--one" /><div className="visual__dust visual__dust--two" /><div className="visual__dust visual__dust--three" />
             <PitchMark />
             <div className="visual__ball" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" /><path d="m24 13 8 6-3 10h-10l-3-10 8-6ZM24 13l-1-7M16 19 8 16M19 29l-5 8M29 29l6 8M32 19l8-3M14 37l-3 4M35 37l3 4" /></svg></div>
-            <div className="visual__caption"><span>THE BIGGER PICTURE</span><span>One team. Better context.</span></div>
+            <div className="visual__caption"><span>THE BIGGER PICTURE</span><span>One team. Better context.</span></div><span className="hero-art-note">A season, seen one session at a time.</span>
           </div>
           <div className="hero__bottom"><span>01 / RECORD WHAT MATTERS</span><span>BUILT FOR GRASSROOTS SPORT</span></div>
         </section>
@@ -131,21 +131,21 @@ export default function App() {
 
         <section id="how" className="section workflow" aria-labelledby="how-title">
           <div className="section-heading"><p className="eyebrow">Simple by design</p><h2 id="how-title">From the session to the next conversation.</h2><p>Less scattered paperwork. More useful context.</p></div>
-          <div className="workflow__grid">
-            <article className="workflow-card"><span className="workflow-card__number">01</span><h3>Record</h3><p>Keep sessions, duration and perceived effort together with the athlete’s training history.</p></article>
-            <article className="workflow-card"><span className="workflow-card__number">02</span><h3>Notice</h3><p>Bring recorded workload patterns and athlete check-ins into view, without pretending a flag is a diagnosis.</p></article>
-            <article className="workflow-card"><span className="workflow-card__number">03</span><h3>Follow through</h3><p>Use the record as a starting point for a conversation, a closer look or a practical next step.</p></article>
+          <div className="workflow__grid workflow__grid--notebook">
+            <article className="workflow-card workflow-card--record"><span className="workflow-card__number">01 / THE NOTEBOOK</span><span className="workflow-card__icon" aria-hidden="true">✳</span><h3>Record</h3><p>Keep sessions, duration and perceived effort together with the athlete’s training history.</p></article>
+            <article className="workflow-card workflow-card--notice"><span className="workflow-card__number">02 / THE PATTERN</span><span className="workflow-card__icon" aria-hidden="true">⌁</span><h3>Notice</h3><p>Bring recorded workload patterns and athlete check-ins into view, without pretending a flag is a diagnosis.</p></article>
+            <article className="workflow-card workflow-card--follow"><span className="workflow-card__number">03 / THE CONVERSATION</span><span className="workflow-card__icon" aria-hidden="true">↗</span><h3>Follow through</h3><p>Use the record as a starting point for a conversation, a closer look or a practical next step.</p></article>
           </div>
         </section>
 
-        <section className="demo-section section" aria-labelledby="demo-title">
-          <div className="section-heading"><p className="eyebrow">A look inside</p><h2 id="demo-title">A training picture, taking shape.</h2><p>Try a small, fictional workload example. No real athlete data is used.</p></div>
+        <section className="demo-section section demo-section--notebook" aria-labelledby="demo-title">
+          <div className="section-heading"><p className="eyebrow">04 / THE DIGITAL NOTEBOOK</p><h2 id="demo-title">The work, kept in one place.</h2><p>Try a small, fictional workload example. No real athlete data is used.</p></div>
           <LiveDemo />
         </section>
 
         <section className="impact section" aria-labelledby="impact-title">
           <div className="impact__art" aria-hidden="true"><PitchMark /><span className="impact__orbit impact__orbit--one" /><span className="impact__orbit impact__orbit--two" /></div>
-          <div className="impact__copy"><p className="eyebrow">Why this matters</p><h2 id="impact-title">Sports insight shouldn’t start with expensive infrastructure.</h2><p>For a community team, better support can begin with a reliable record, a simple check-in and a coach who has time to listen. Sinopia is being built to make that everyday process easier to sustain.</p><a className="text-link" href="#limits">What Sinopia can — and can’t — tell you</a></div>
+          <div className="impact__copy"><p className="eyebrow">05 / THE PEOPLE BEHIND THE TEAM</p><h2 id="impact-title">A clearer picture for every coaching decision.</h2><p>For a community team, better support can begin with a reliable record, a simple check-in and a coach who has time to listen. Sinopia is being built to make that everyday process easier to sustain.</p><a className="text-link" href="#limits">What Sinopia can — and can’t — tell you</a></div>
         </section>
 
         <section id="limits" className="trust section" aria-labelledby="limits-title">
@@ -159,7 +159,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="footer__top"><a className="brand" href="#" aria-label="Sinopia home"><span className="brand__mark">S</span><span>sinopia<span className="brand__period">.</span></span></a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Get started</a></div></div>
+        <div className="footer__top"><a className="brand" href="#" aria-label="Sinopia home"><span className="brand__mark">S</span><span>sinopia<span className="brand__period">.</span></span></a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
         <details className="sources-box"><summary>Research and references</summary><ol className="sources">{SOURCES.map((s, i) => <li key={i}>{s.text}{" "}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Read source</a>}</li>)}</ol></details>
         <nav className="nav__links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a></nav>
         <div className="footer__bottom"><span>© 2026 Sinopia</span>{CONTACT_EMAIL && <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>}<span>Built for the long game.</span></div>

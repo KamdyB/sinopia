@@ -131,12 +131,14 @@ export default function App() {
           <a className="hero__scroll" href="#how" aria-label="Scroll to explore"><span>SCROLL TO EXPLORE</span><i /></a>
         </section>
 
-        <section className="purpose section paper-note paper-note--01" aria-labelledby="purpose-title">
+        <div className="notebook-journey" aria-label="A winding notebook path connecting Sinopia's story">
+          <svg className="journey-thread" viewBox="0 0 1000 1900" preserveAspectRatio="none" aria-hidden="true"><path className="journey-thread__path" d="M500 0 C500 100 170 120 180 260 S820 380 810 520 S160 650 180 810 S830 960 810 1120 S160 1260 180 1420 S780 1580 500 1900"/></svg>
+          <section className="purpose section paper-note paper-note--01" aria-labelledby="purpose-title" data-scrap="01">
           <div className="section-heading"><p className="eyebrow">The point is the people</p><h2 id="purpose-title">Good coaching needs more than a good eye.</h2></div>
           <p className="purpose__statement">Grassroots coaches often work with limited time, tools and sports-science support. Sinopia helps bring the details they already collect into one clearer picture — so important conversations are easier to start and follow through.</p>
         </section>
 
-        <section id="how" className="section workflow paper-note paper-note--02" aria-labelledby="how-title">
+        <section id="how" className="section workflow paper-note paper-note--02" aria-labelledby="how-title" data-scrap="02">
           <div className="section-heading"><p className="eyebrow">Simple by design</p><h2 id="how-title">From the session to the next conversation.</h2><p>Less scattered paperwork. More useful context.</p></div>
           <div className="workflow__grid workflow__grid--notebook">
             <article className="workflow-card workflow-card--record"><span className="workflow-card__number">01 / THE NOTEBOOK</span><span className="workflow-card__icon" aria-hidden="true">✳</span><h3>Record</h3><p>Keep sessions, duration and perceived effort together with the athlete’s training history.</p></article>
@@ -145,17 +147,17 @@ export default function App() {
           </div>
         </section>
 
-        <section className="demo-section section demo-section--notebook paper-note paper-note--03" aria-labelledby="demo-title">
+        <section className="demo-section section demo-section--notebook paper-note paper-note--03" aria-labelledby="demo-title" data-scrap="03">
           <div className="section-heading"><p className="eyebrow">04 / THE DIGITAL NOTEBOOK</p><h2 id="demo-title">The work, kept in one place.</h2><p>Try a small, fictional workload example. No real athlete data is used.</p></div>
           <LiveDemo />
         </section>
 
-        <section className="impact section paper-note paper-note--04" aria-labelledby="impact-title">
+        <section className="impact section paper-note paper-note--04" aria-labelledby="impact-title" data-scrap="04">
           <div className="impact__art" aria-hidden="true"><PitchMark /><span className="impact__orbit impact__orbit--one" /><span className="impact__orbit impact__orbit--two" /></div>
           <div className="impact__copy"><p className="eyebrow">05 / THE PEOPLE BEHIND THE TEAM</p><h2 id="impact-title">A clearer picture for every coaching decision.</h2><p>For a community team, better support can begin with a reliable record, a simple check-in and a coach who has time to listen. Sinopia is being built to make that everyday process easier to sustain.</p><a className="text-link" href="#limits">What Sinopia can — and can’t — tell you</a></div>
         </section>
 
-        <section id="limits" className="trust section paper-note paper-note--05" aria-labelledby="limits-title">
+        <section id="limits" className="trust section paper-note paper-note--05" aria-labelledby="limits-title" data-scrap="05">
           <div><p className="eyebrow">Built with care</p><h2 id="limits-title">Useful context. Honest limits.</h2></div>
           <div className="trust__items">
             <article><span>01</span><div><h3>Designed for everyday teams</h3><p>Keep the workflow practical for coaches who may not have dedicated sports-science staff.</p></div></article>
@@ -163,6 +165,7 @@ export default function App() {
             <article><span>03</span><div><h3>Athletes deserve to be heard</h3><p>Check-ins should support a respectful conversation and appropriate follow-up — not replace an athlete’s voice or qualified care.</p></div></article>
           </div>
         </section>
+          </div>
       </main>
 
       <footer className="footer">

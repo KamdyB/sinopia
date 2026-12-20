@@ -115,6 +115,7 @@ export default function App() {
 
   return (
     <div className="landing">
+      <FieldBackdrop />
       <header className="nav nav--field">
         <a className="brand brand--symbol" href="#" aria-label="Sinopia home"><img src="/sinopia-pen-ball.svg" alt="" /></a>
         <nav className="nav__actions" aria-label="Main navigation">
@@ -124,7 +125,6 @@ export default function App() {
 
       <main>
         <section className="hero hero--immersive">
-          <FieldBackdrop />
           <div className="hero__wordmark" aria-label="Sinopia">sinopia<span>.</span></div>
           <div className="hero__descriptor">intelligence for coaches</div>
           <a className="hero__start" href={SIGN_UP_URL}>Open your team notebook <span aria-hidden="true">↗</span></a>

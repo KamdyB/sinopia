@@ -66,7 +66,9 @@
 :root[data-theme="dark"][data-team="boys"] { --team-accent: #70AEFF; --team-soft: #1C3554; --focus: #70AEFF; }
 :root[data-theme="dark"][data-team="mixed"] { --team-accent: #FFD34D; --team-soft: #493B1A; --focus: #FFD34D; }
 
-@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }\n@font-face { font-family: "Tagesschrift"; src: url("/fonts/tagesschrift.woff2") format("woff2"); font-display: swap; }\n* { box-sizing: border-box; }
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Tagesschrift"; src: url("/fonts/tagesschrift.woff2") format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
 
 html {
   background: var(--canvas);

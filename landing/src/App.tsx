@@ -115,40 +115,28 @@ export default function App() {
 
   return (
     <div className="landing">
-      <header className="nav nav--sticky">
-        <a className="brand" href="#" aria-label="Sinopia home"><span className="brand__mark">S</span><span>sinopia<span className="brand__period">.</span></span></a>
+      <header className="nav nav--field">
+        <a className="brand brand--symbol" href="#" aria-label="Sinopia home"><img src="/sinopia-pen-ball.svg" alt="" /></a>
         <nav className="nav__actions" aria-label="Main navigation">
-          <a className="nav__text-link" href="#how">How it works</a>
-          <button type="button" className="btn theme-toggle" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} aria-pressed={theme === "dark"} onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}>
-            {theme === "light" ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" /></svg> : <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" /></svg>}
-          </button>
-          <a className="btn nav__cta" href={SIGN_IN_URL}>Sign in</a>
+          <a className="nav__cta" href={SIGN_IN_URL}>Coach sign in <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
       <main>
-        <section className="hero">
-          <div className="hero__copy">
-            <p className="eyebrow enter enter--one"><span className="eyebrow__dot" /> For the people building the game</p>
-            <h1 className="enter enter--two">Every athlete<br />has a <em>normal.</em><br />Sinopia draws it.</h1>
-            <p className="hero-sub enter enter--three">A calmer way to understand training over time. Keep sessions, athlete check-ins and workload history together, so coaches can notice patterns and make room for better conversations.</p>
-            <div className="hero-cta enter enter--four">
-              <a className="btn btn--primary btn--lg" href={SIGN_UP_URL}>Start your team notebook <span aria-hidden="true">↗</span></a>
-              <a className="text-link" href="#how">See how it works</a>
-            </div>
-            <p className="hero-note enter enter--four">Made for real teams, on the devices they already have.</p>
-            <p className="silo-intro enter enter--four"><span aria-hidden="true">●</span> I’m Silo, your little match-day companion. Ready when you are.</p>
-          </div>
-          <div className="hero__visual enter enter--three"><FieldBackdrop /></div>
-          <div className="hero__bottom"><span>01 / RECORD WHAT MATTERS</span><span>BUILT FOR GRASSROOTS SPORT</span></div>
+        <section className="hero hero--immersive">
+          <FieldBackdrop />
+          <div className="hero__wordmark" aria-label="Sinopia">sinopia<span>.</span></div>
+          <div className="hero__descriptor">intelligence for coaches</div>
+          <a className="hero__start" href={SIGN_UP_URL}>Open your team notebook <span aria-hidden="true">↗</span></a>
+          <a className="hero__scroll" href="#how" aria-label="Scroll to explore"><span>SCROLL TO EXPLORE</span><i /></a>
         </section>
 
-        <section className="purpose section" aria-labelledby="purpose-title">
+        <section className="purpose section paper-note paper-note--01" aria-labelledby="purpose-title">
           <div className="section-heading"><p className="eyebrow">The point is the people</p><h2 id="purpose-title">Good coaching needs more than a good eye.</h2></div>
           <p className="purpose__statement">Grassroots coaches often work with limited time, tools and sports-science support. Sinopia helps bring the details they already collect into one clearer picture — so important conversations are easier to start and follow through.</p>
         </section>
 
-        <section id="how" className="section workflow" aria-labelledby="how-title">
+        <section id="how" className="section workflow paper-note paper-note--02" aria-labelledby="how-title">
           <div className="section-heading"><p className="eyebrow">Simple by design</p><h2 id="how-title">From the session to the next conversation.</h2><p>Less scattered paperwork. More useful context.</p></div>
           <div className="workflow__grid workflow__grid--notebook">
             <article className="workflow-card workflow-card--record"><span className="workflow-card__number">01 / THE NOTEBOOK</span><span className="workflow-card__icon" aria-hidden="true">✳</span><h3>Record</h3><p>Keep sessions, duration and perceived effort together with the athlete’s training history.</p></article>
@@ -157,17 +145,17 @@ export default function App() {
           </div>
         </section>
 
-        <section className="demo-section section demo-section--notebook" aria-labelledby="demo-title">
+        <section className="demo-section section demo-section--notebook paper-note paper-note--03" aria-labelledby="demo-title">
           <div className="section-heading"><p className="eyebrow">04 / THE DIGITAL NOTEBOOK</p><h2 id="demo-title">The work, kept in one place.</h2><p>Try a small, fictional workload example. No real athlete data is used.</p></div>
           <LiveDemo />
         </section>
 
-        <section className="impact section" aria-labelledby="impact-title">
+        <section className="impact section paper-note paper-note--04" aria-labelledby="impact-title">
           <div className="impact__art" aria-hidden="true"><PitchMark /><span className="impact__orbit impact__orbit--one" /><span className="impact__orbit impact__orbit--two" /></div>
           <div className="impact__copy"><p className="eyebrow">05 / THE PEOPLE BEHIND THE TEAM</p><h2 id="impact-title">A clearer picture for every coaching decision.</h2><p>For a community team, better support can begin with a reliable record, a simple check-in and a coach who has time to listen. Sinopia is being built to make that everyday process easier to sustain.</p><a className="text-link" href="#limits">What Sinopia can — and can’t — tell you</a></div>
         </section>
 
-        <section id="limits" className="trust section" aria-labelledby="limits-title">
+        <section id="limits" className="trust section paper-note paper-note--05" aria-labelledby="limits-title">
           <div><p className="eyebrow">Built with care</p><h2 id="limits-title">Useful context. Honest limits.</h2></div>
           <div className="trust__items">
             <article><span>01</span><div><h3>Designed for everyday teams</h3><p>Keep the workflow practical for coaches who may not have dedicated sports-science staff.</p></div></article>
@@ -183,7 +171,7 @@ export default function App() {
         <nav className="nav__links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a></nav>
         <div className="footer__bottom"><span>© 2026 Sinopia</span>{CONTACT_EMAIL && <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>}<span>Built for the long game.</span></div>
       </footer>
-      <SiloBall />
+
     </div>
   );
 }

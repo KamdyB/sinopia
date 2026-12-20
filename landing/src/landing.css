@@ -529,8 +529,14 @@ body { background:#243B2E; }
 .nav--field .nav__cta { color:#F4F0E7; border:1px solid rgba(244,240,231,.65); background:rgba(36,59,46,.36); backdrop-filter:blur(12px); }
 .hero--immersive { position:relative; display:grid; place-items:center; width:100vw; max-width:none; min-height:100svh; height:100svh; margin-inline:calc(50% - 50vw); padding:0; overflow:hidden; isolation:isolate; background:transparent; color:#F4F0E7; }
 .hero--immersive .field-backdrop { position:fixed; inset:0; z-index:-1; }
-.hero--immersive .field-backdrop__image { opacity:0; object-position:center; transform:scale(1.015); }
+.hero--immersive .field-backdrop__image { opacity:0; object-position:center; transform:none; }
 .hero--immersive .field-backdrop__image.is-active { opacity:1; }
+.hero--immersive .field-backdrop__image { object-fit:cover; object-position:50% 42%; }
+@media(max-width:600px) {
+ .hero--immersive .field-backdrop__image { object-fit:cover; object-position:50% 34%; }
+ .hero--immersive .field-backdrop__shade { background:linear-gradient(180deg,rgba(12,25,14,.06),rgba(12,25,14,.08) 40%,rgba(12,25,14,.55)); }
+}
+@media(min-width:601px) and (max-width:1000px) { .hero--immersive .field-backdrop__image { object-position:50% 40%; } }
 .hero--immersive .field-backdrop__shade { background:linear-gradient(180deg,rgba(12,25,14,.12),rgba(12,25,14,.04) 36%,rgba(12,25,14,.48)); }
 .hero--immersive .field-backdrop__ball,.hero--immersive .field-backdrop__caption { display:none; }
 .hero__wordmark { position:relative; z-index:2; margin:0; max-width:100%; padding-inline:.12em; font-family:"Tagesschrift",Georgia,serif; font-size:clamp(4.25rem,18vw,15rem); line-height:.88; letter-spacing:-.065em; white-space:nowrap; color:#a3435f; text-shadow:0 2px 0 rgba(244,240,231,.55); transform:none; filter:none; }

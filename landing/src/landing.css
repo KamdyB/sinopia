@@ -594,3 +594,22 @@ body { background:#243B2E; }
 .workflow-card h3 { font-family:"Tagesschrift",Georgia,serif; font-weight:400; font-size:1.5rem; }
 @media(max-width:600px) { .notebook-journey { padding:.25rem 0 1rem; } .journey-thread { width:100%; opacity:.72; } .paper-note[data-scrap] { width:calc(100% - 2.1rem); margin:3.3rem auto; padding:1.15rem 1rem; } .paper-note[data-scrap]:nth-of-type(even) { margin-left:1.2rem; width:calc(100% - 2.4rem); } .paper-note[data-scrap]:before { left:.85rem; top:-1.05rem; width:2.1rem; height:2.1rem; } .paper-note[data-scrap]:after { width:3.2rem; right:1.2rem; } .paper-note[data-scrap] h2 { font-size:clamp(1.7rem,8vw,2.3rem); } }
 @media(min-width:900px) { .paper-note[data-scrap] { width:min(76%,960px); } .paper-note[data-scrap]:nth-of-type(even) { margin-left:16%; } .paper-note[data-scrap]:nth-of-type(odd) { margin-left:8%; } }
+
+/* Auth routes use the same field slideshow canvas and restrained paper controls. */
+.theme-toggle--field { display:grid; place-items:center; color:#F4F0E7; border-color:rgba(244,240,231,.6); background:rgba(36,59,46,.38); backdrop-filter:blur(10px); }
+.theme-toggle--field:hover { background:rgba(163,67,95,.82); color:#F4F0E7; }
+.nav__cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.68rem 1rem; border:1px solid rgba(244,240,231,.62); border-radius:999px; background:rgba(36,59,46,.38); color:#F4F0E7; text-decoration:none; font:650 .88rem Manrope,system-ui,sans-serif; backdrop-filter:blur(10px); transition:background .18s ease; }
+.nav__cta:hover { background:#a3435f; }
+.auth-page { position:relative; min-height:100svh; overflow:hidden; isolation:isolate; background:#243B2E; color:#F4F0E7; }
+.auth-page .field-backdrop { position:fixed; inset:0; z-index:-2; }
+.auth-page .field-backdrop__image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 42%; opacity:0; transition:opacity 1s ease; }
+.auth-page .field-backdrop__image.is-active { opacity:1; }
+.auth-page .field-backdrop__shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(12,25,14,.24),rgba(12,25,14,.12) 35%,rgba(12,25,14,.62)); }
+.auth-page .auth-shell { position:relative; z-index:2; display:grid; min-height:100svh; place-items:center; padding:clamp(1rem,5vw,3rem); }
+.auth-page .auth-paper { width:min(100%,480px); padding:clamp(1.3rem,5vw,2.6rem); color:#171916; background:rgba(244,240,231,.97); border:1px solid rgba(255,255,255,.35); border-radius:3px 24px 3px 20px; box-shadow:0 24px 80px rgba(0,0,0,.3); transform:rotate(-.35deg); }
+.auth-page .auth-paper h1,.auth-page .auth-paper h2 { font-family:"Tagesschrift",Georgia,serif; font-weight:400; color:#171916; }
+.auth-page .auth-paper a { color:#a3435f; }
+.auth-page .auth-paper button,.auth-page .auth-paper input { max-width:100%; }
+.auth-page .auth-brand { position:absolute; top:1rem; left:clamp(1rem,4vw,3rem); z-index:4; display:flex; align-items:center; gap:.55rem; color:#F4F0E7; text-decoration:none; font:1.35rem "Tagesschrift",Georgia,serif; }
+.auth-page .auth-brand img { width:44px; height:44px; object-fit:contain; }
+@media(max-width:600px) { .auth-page .auth-shell { padding:1rem; padding-top:5rem; } .auth-page .auth-paper { width:100%; padding:1.2rem; } .auth-page .field-backdrop__image { object-position:center 35%; } }

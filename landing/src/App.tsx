@@ -5,7 +5,9 @@ import { LegalPage } from "./LegalPage";
 const COACH_APP_URL = (import.meta.env.VITE_COACH_APP_URL ?? (import.meta.env.PROD ? "" : "http://localhost:5173")).replace(/\/+$/, "");
 const SIGN_IN_URL = `${COACH_APP_URL}/sign-in`;
 const SIGN_UP_URL = `${COACH_APP_URL}/sign-up`;
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL as string | undefined;\n\nconst FIELD_IMAGES = [1, 2, 3, 4, 5].map((n) => `/media/field-${n}.webp`);
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL as string | undefined;
+
+const FIELD_IMAGES = [1, 2, 3, 4, 5].map((n) => `/media/field-${n}.webp`);
 
 function FieldBackdrop() {
   const [active, setActive] = useState(0);

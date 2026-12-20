@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+<title id="title">Sinopia pen-and-football mark</title>
+<desc id="desc">A flowing deep red handwritten S stroke becomes a fountain pen, capped with a classic black-and-white football in a soft dimensional finish.</desc>
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d52b31"/><stop offset=".45" stop-color="#ad0000"/><stop offset="1" stop-color="#67080d"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e8c8"/><stop offset=".35" stop-color="#c8a66e"/><stop offset=".72" stop-color="#8b6639"/><stop offset="1" stop-color="#ead6ac"/></linearGradient>
+ <radialGradient id="ball" cx="28%" cy="20%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".58" stop-color="#f4f0e7"/><stop offset="1" stop-color="#b8b3a9"/></radialGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#34261e" flood-opacity=".23"/></filter>
+</defs>
+<g filter="url(#shadow)">
+ <path d="M238 52 C272 83 266 116 228 137 C193 157 139 148 107 178 C73 210 91 245 128 253 C161 260 199 241 207 218" fill="none" stroke="url(#red)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M207 218 C212 201 226 185 240 171 L257 188 C242 203 227 217 207 218Z" fill="url(#metal)" stroke="#72532f" stroke-width="2"/>
+ <path d="M207 218 L222 215 L214 231Z" fill="#3d2b1a"/>
+ <path d="M232 181 L247 196" stroke="#f6e5c5" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="245" cy="48" r="43" fill="url(#ball)" stroke="#4a4a45" stroke-width="3"/>
+ <path d="M245 29 260 39 255 57 235 57 230 39Z" fill="#20211f" stroke="#151614" stroke-width="1.5"/>
+ <path d="M245 29 245 9 M230 39 211 32 M235 57 224 75 M255 57 266 75 M260 39 279 32" fill="none" stroke="#252622" stroke-width="5" stroke-linecap="round"/>
+ <path d="M211 32 222 18 245 9 268 18 279 32 M224 75 245 87 266 75" fill="none" stroke="#252622" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M215 23 Q231 11 246 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+</g>
+</svg>

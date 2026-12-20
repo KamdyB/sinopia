@@ -2,15 +2,15 @@
 :root {
   --paper: #F4F0E7;
   --ink: #171916;
-  --red: #a3435f;
+  --red: #AD0000;
   --forest: #243B2E;
-  --pitch: #2f5a3d;
+  --pitch: #243B2E;
   --moss: #687A58;
   --card: #fbf8f1;
   --line: rgba(23,25,22,.14);
-  --team-u15: #d9708f;
-  --team-u16: #4f86c6;
-  --team-u17: #d9a521;
+  --team-u15: #ad0000;
+  --team-u16: #1f5f8b;
+  --team-u17: #2e7d4f;
   --radius: 14px;
   --ease: cubic-bezier(.16,.84,.24,1);
   --space-1: 4px; --space-2: 8px; --space-3: 12px;

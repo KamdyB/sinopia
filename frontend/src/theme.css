@@ -3,29 +3,29 @@
 
 :root {
   --page-padding: clamp(1.25rem, 4vw, 4.5rem);
-  --font-body: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  --font-display: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Tagesschrift", Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 :root {
   color-scheme: light;
-  --canvas: #FFF6EE;
-  --surface: #FFFFFF;
-  --surface-alt: #FFE6D6;
-  --ink: #2B1410;
-  --ink-strong: #C2391C;
-  --muted: #7A5A4E;
-  --line: rgba(94, 43, 28, 0.2);
-  --line-strong: rgba(94, 43, 28, 0.38);
-  --primary: #E04A28;
-  --primary-ink: #FFFFFF;
-  --accent: #C2391C;
-  --accent-ink: #FFFFFF;
-  --accent-soft: #FFE6D6;
-  --team-accent: #E04A28;
-  --team-soft: #FFE6D6;
-  --focus: #C2391C;
+  --canvas: #F4F0E7;
+  --surface: #fbf8f1;
+  --surface-alt: #e9e4d8;
+  --ink: #171916;
+  --ink-strong: #AD0000;
+  --muted: #5e625a;
+  --line: rgba(23, 25, 22, 0.16);
+  --line-strong: rgba(23, 25, 22, 0.32);
+  --primary: #AD0000;
+  --primary-ink: #F4F0E7;
+  --accent: #243B2E;
+  --accent-ink: #F4F0E7;
+  --accent-soft: #e9e4d8;
+  --team-accent: #AD0000;
+  --team-soft: #e9e4d8;
+  --focus: #AD0000;
   --stable: #1FA06B;
   --watch: #D98200;
   --elevated: #C8102E;
@@ -39,22 +39,22 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #1A0F0C;
-  --surface: #2A1914;
-  --surface-alt: #36211A;
-  --ink: #FFEDE2;
-  --ink-strong: #FF8A66;
-  --muted: #D0A998;
-  --line: rgba(255, 205, 180, 0.17);
-  --line-strong: rgba(255, 205, 180, 0.34);
-  --primary: #FF6A45;
-  --primary-ink: #1A0F0C;
-  --accent: #FF6A45;
-  --accent-ink: #1A0F0C;
-  --accent-soft: #36211A;
-  --team-accent: #FF6A45;
-  --team-soft: #36211A;
-  --focus: #FF8A66;
+  --canvas: #151813;
+  --surface: #20241e;
+  --surface-alt: #272c24;
+  --ink: #F4F0E7;
+  --ink-strong: #ff7a6c;
+  --muted: #b8b8aa;
+  --line: rgba(244, 240, 231, 0.18);
+  --line-strong: rgba(244, 240, 231, 0.32);
+  --primary: #ff7a6c;
+  --primary-ink: #151813;
+  --accent: #ff7a6c;
+  --accent-ink: #151813;
+  --accent-soft: #272c24;
+  --team-accent: #ff7a6c;
+  --team-soft: #272c24;
+  --focus: #ff7a6c;
   --stable: #1FA06B;
   --watch: #D98200;
   --elevated: #C8102E;
@@ -66,7 +66,7 @@
 :root[data-theme="dark"][data-team="boys"] { --team-accent: #70AEFF; --team-soft: #1C3554; --focus: #70AEFF; }
 :root[data-theme="dark"][data-team="mixed"] { --team-accent: #FFD34D; --team-soft: #493B1A; --focus: #FFD34D; }
 
-* { box-sizing: border-box; }
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }\n@font-face { font-family: "Tagesschrift"; src: url("/fonts/tagesschrift.woff2") format("woff2"); font-display: swap; }\n* { box-sizing: border-box; }
 
 html {
   background: var(--canvas);

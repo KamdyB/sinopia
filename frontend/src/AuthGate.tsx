@@ -285,6 +285,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (!coach) {
     return (
+      <div className="auth-route-shell">
+        <div className="auth-field-slideshow" aria-hidden="true"><img src="/media/field-1.webp" /><img src="/media/field-2.webp" /><img src="/media/field-3.webp" /><img src="/media/field-4.webp" /><img src="/media/field-5.webp" /></div>
       <div className="page"><div className="panel auth-panel">
         <a className="auth-wordmark" href={import.meta.env.VITE_LEGAL_BASE_URL || "/"}>Sinopia</a>
         <p className="auth-caption">A clearer picture, one session at a time.</p>
@@ -325,7 +327,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
         {busy && <p role="status">{emailMode ? "Sending…" : "Signing in…"}</p>}
         {error && <p className="form-error" role="alert">{error}</p>}
         <p><a href={isSignUp ? "/sign-in" : "/sign-up"}>{isSignUp ? "Already have an account? Sign in" : "New to Sinopia? Get started"}</a></p>
-      </div></div>
+      </div></div></div>
     );
   }
 

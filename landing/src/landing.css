@@ -2,45 +2,45 @@
 
 :root {
   color-scheme: light;
-  --ink: #2b1915;
-  --ink-strong: #a93620;
-  --muted: #78635b;
-  --paper: #fff8f0;
-  --card: #fffdf9;
-  --surface-alt: #f5e6d9;
-  --primary: #c4472b;
-  --primary-ink: #fffaf5;
-  --accent: #d96843;
-  --line: rgba(79, 42, 30, .16);
-  --night: #201815;
-  --night-soft: #30221d;
-  --night-ink: #fff1e5;
+  --ink: #171916;
+  --ink-strong: #AD0000;
+  --muted: #5e625a;
+  --paper: #F4F0E7;
+  --card: #fbf8f1;
+  --surface-alt: #e9e4d8;
+  --primary: #AD0000;
+  --primary-ink: #F4F0E7;
+  --accent: #243B2E;
+  --line: rgba(23,25,22,.16);
+  --night: #151813;
+  --night-soft: #20241e;
+  --night-ink: #F4F0E7;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #f7e9df;
-  --ink-strong: #ff9a73;
-  --muted: #c6aca0;
-  --paper: #171210;
-  --card: #241b17;
-  --surface-alt: #30221c;
-  --primary: #ef7956;
-  --primary-ink: #201512;
-  --accent: #f09a74;
-  --line: rgba(255, 226, 206, .17);
-  --night: #100d0c;
-  --night-soft: #201714;
-  --night-ink: #fff1e5;
+  --ink: #F4F0E7;
+  --ink-strong: #ff7a6c;
+  --muted: #b8b8aa;
+  --paper: #151813;
+  --card: #20241e;
+  --surface-alt: #272c24;
+  --primary: #ff7a6c;
+  --primary-ink: #151813;
+  --accent: #687A58;
+  --line: rgba(244,240,231,.18);
+  --night: #0d100c;
+  --night-soft: #20241e;
+  --night-ink: #F4F0E7;
 }
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
 html, body, #root { width: 100%; min-height: 100%; }
-body { margin: 0; overflow-x: hidden; font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; -webkit-text-size-adjust: 100%; }
 a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .landing { width: min(100%, var(--container-width)); margin: 0 auto; padding: env(safe-area-inset-top) clamp(1rem, 4vw, 2rem) calc(2rem + env(safe-area-inset-bottom)); }
-h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3, p { margin-top: 0; }\n@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }\n@font-face { font-family: "Tagesschrift"; src: url("/fonts/tagesschrift.woff2") format("woff2"); font-display: swap; }\nh1, h2, h3, .brand, .nav__wordmark, .display-title, .section-title { font-family: "Tagesschrift", Georgia, serif; font-weight: 400; letter-spacing: .01em; }
 h1 { margin-bottom: 1.25rem; font-size: clamp(2.65rem, 6.2vw, 4.8rem); font-weight: 650; line-height: .99; letter-spacing: -.065em; }
 h1 em { color: var(--accent); font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
 h2 { margin-bottom: 1rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 620; }

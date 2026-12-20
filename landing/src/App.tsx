@@ -5,7 +5,23 @@ import { LegalPage } from "./LegalPage";
 const COACH_APP_URL = (import.meta.env.VITE_COACH_APP_URL ?? (import.meta.env.PROD ? "" : "http://localhost:5173")).replace(/\/+$/, "");
 const SIGN_IN_URL = `${COACH_APP_URL}/sign-in`;
 const SIGN_UP_URL = `${COACH_APP_URL}/sign-up`;
-const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL as string | undefined;
+const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL as string | undefined;\n\nconst FIELD_IMAGES = [1, 2, 3, 4, 5].map((n) => `/media/field-${n}.webp`);
+
+function FieldBackdrop() {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % FIELD_IMAGES.length), 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <div className="field-backdrop" aria-label="Football field photo slideshow">
+    {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className={`field-backdrop__image${index === active ? " is-active" : ""}`} loading={index === 0 ? "eager" : "lazy"} />)}
+    <div className="field-backdrop__shade" />
+    <div className="field-backdrop__ball"><img src="/media/silo-ball.gif" alt="" aria-hidden="true" /></div>
+    <div className="field-backdrop__caption"><span>THE GAME, OVER TIME</span><span>Every session adds to the picture.</span></div>
+  </div>;
+}
+
+
 
 const SOURCES: { text: string; url: string | null }[] = [
   { text: "van Loggerenberg, C., Ramagole, D. A., Jansen van Rensburg, A., Janse van Rensburg, D. C., & Boer, P. (2025). Sports-related injuries and illnesses amongst adolescent athletes in an urban sports medicine practice setting. South African Journal of Sports Medicine, 37(1).", url: "https://scielo.org.za/scielo.php?script=sci_arttext&pid=S1015-51632025000100021" },
@@ -121,12 +137,7 @@ export default function App() {
             <p className="hero-note enter enter--four">Made for real teams, on the devices they already have.</p>
             <p className="silo-intro enter enter--four"><span aria-hidden="true">●</span> I’m Silo, your little match-day companion. Ready when you are.</p>
           </div>
-          <div className="hero__visual enter enter--three" aria-label="Illustrated football pitch at night">
-            <div className="visual__halo" /><div className="visual__dust visual__dust--one" /><div className="visual__dust visual__dust--two" /><div className="visual__dust visual__dust--three" />
-            <PitchMark />
-            <div className="visual__ball" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" /><path d="m24 13 8 6-3 10h-10l-3-10 8-6ZM24 13l-1-7M16 19 8 16M19 29l-5 8M29 29l6 8M32 19l8-3M14 37l-3 4M35 37l3 4" /></svg></div>
-            <div className="visual__caption"><span>THE BIGGER PICTURE</span><span>One team. Better context.</span></div><span className="hero-art-note">A season, seen one session at a time.</span>
-          </div>
+          <div className="hero__visual enter enter--three"><FieldBackdrop /></div>
           <div className="hero__bottom"><span>01 / RECORD WHAT MATTERS</span><span>BUILT FOR GRASSROOTS SPORT</span></div>
         </section>
 

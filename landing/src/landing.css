@@ -516,3 +516,20 @@ body { background:#15291a; }
 @media(prefers-reduced-motion:reduce) {
  .hero__wordmark,.hero__start { transition:none; }
 }
+
+
+/* Corrected first-screen palette and photo backdrop: preserve approved paper/forest/red. */
+body { background:#F4F0E7 !important; }
+.hero--immersive { background:#F4F0E7 !important; color:#171916 !important; }
+.hero--immersive .field-backdrop { position:absolute !important; inset:0 !important; z-index:0 !important; }
+.hero--immersive .field-backdrop__image { opacity:0 !important; }
+.hero--immersive .field-backdrop__image.is-active { opacity:1 !important; }
+.hero--immersive .field-backdrop__shade { background:linear-gradient(180deg,rgba(7,20,9,.04) 20%,rgba(7,20,9,.12) 58%,rgba(7,20,9,.4) 100%) !important; }
+.hero--immersive .hero__wordmark { z-index:2; color:#AD0000 !important; text-shadow:0 1px 0 #ffb1a6,0 3px 0 #8c0000,0 7px 0 #620000,0 12px 22px rgba(0,0,0,.32) !important; transform:none !important; }
+.hero--immersive .hero__wordmark span { color:#AD0000 !important; }
+.hero--immersive .hero__descriptor,.hero--immersive .hero__scroll { z-index:2; color:#F4F0E7 !important; text-shadow:0 2px 10px rgba(0,0,0,.65) !important; }
+.hero--immersive .hero__start { z-index:2; background:#AD0000 !important; color:#F4F0E7 !important; }
+.nav--field { z-index:5 !important; }
+.paper-note { background:#F4F0E7 !important; color:#171916 !important; }
+.demo-section--notebook,.impact { background:#243B2E !important; }
+@media(max-width:700px){ .hero--immersive { height:100svh !important; min-height:100svh !important; } .hero--immersive .hero__wordmark { font-size:clamp(4.3rem,19vw,7.2rem) !important; letter-spacing:-.075em !important; } }

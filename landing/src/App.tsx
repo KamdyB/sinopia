@@ -116,9 +116,9 @@ export default function App() {
     <div className="landing">
       <FieldBackdrop />
       <header className="nav nav--field">
-        <a className="brand brand--symbol" href="#" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="" /></a>
+        <a className="nav__wordmark" href="#">Sinopia</a>
         <nav className="nav__actions" aria-label="Main navigation">
-          <a className="nav__cta" href={SIGN_IN_URL}>Coach sign in</a><button type="button" className="btn theme-toggle theme-toggle--field" aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark mode" : "Light mode"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg> : <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>}</button>
+          <a className="nav__cta" href={SIGN_IN_URL}>Coach sign in</a><button type="button" className="btn theme-toggle theme-toggle--field" aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark mode" : "Light mode"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? "Dark mode" : "Light mode"}</button>
         </nav>
       </header>
 
@@ -140,9 +140,9 @@ export default function App() {
         <section id="how" className="section workflow paper-note paper-note--02" aria-labelledby="how-title" data-scrap="02">
           <div className="section-heading"><p className="eyebrow">Simple by design</p><h2 id="how-title">From the session to the next conversation.</h2><p>Less scattered paperwork. More useful context.</p></div>
           <div className="workflow__grid workflow__grid--notebook">
-            <article className="workflow-card workflow-card--record"><span className="workflow-card__number">01 / THE NOTEBOOK</span><span className="workflow-card__icon" aria-hidden="true">✳</span><h3>Record</h3><p>Keep sessions, duration and perceived effort together with the athlete’s training history.</p></article>
-            <article className="workflow-card workflow-card--notice"><span className="workflow-card__number">02 / THE PATTERN</span><span className="workflow-card__icon" aria-hidden="true">⌁</span><h3>Notice</h3><p>Bring recorded workload patterns and athlete check-ins into view, without pretending a flag is a diagnosis.</p></article>
-            <article className="workflow-card workflow-card--follow"><span className="workflow-card__number">03 / THE CONVERSATION</span><span className="workflow-card__icon" aria-hidden="true">↗</span><h3>Follow through</h3><p>Use the record as a starting point for a conversation, a closer look or a practical next step.</p></article>
+            <article className="workflow-card workflow-card--record"><span className="workflow-card__number">01 / THE NOTEBOOK</span><h3>Record</h3><p>Keep sessions, duration and perceived effort together with the athlete’s training history.</p></article>
+            <article className="workflow-card workflow-card--notice"><span className="workflow-card__number">02 / THE PATTERN</span><h3>Notice</h3><p>Bring recorded workload patterns and athlete check-ins into view, without pretending a flag is a diagnosis.</p></article>
+            <article className="workflow-card workflow-card--follow"><span className="workflow-card__number">03 / THE CONVERSATION</span><h3>Follow through</h3><p>Use the record as a starting point for a conversation, a closer look or a practical next step.</p></article>
           </div>
         </section>
 
@@ -168,7 +168,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="footer__top"><a className="brand" href="#" aria-label="Sinopia home"><span className="brand__mark"><img src="/sinopia-lockup.svg" alt="" /></span><span>sinopia<span className="brand__period">.</span></span></a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
+        <div className="footer__top"><a className="brand" href="#">Sinopia</a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
         <details className="sources-box"><summary>Research and references</summary><ol className="sources">{SOURCES.map((s, i) => <li key={i}>{s.text}{" "}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Read source</a>}</li>)}</ol></details>
         <nav className="nav__links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a></nav>
         <div className="footer__bottom"><span>© 2026 Sinopia</span>{CONTACT_EMAIL && <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>}<span>Built for the long game.</span></div>

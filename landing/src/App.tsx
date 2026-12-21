@@ -18,8 +18,7 @@ function FieldBackdrop() {
   return <div className="field-backdrop" aria-label="Football field photo slideshow">
     {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className={`field-backdrop__image${index === active ? " is-active" : ""}`} loading={index === 0 ? "eager" : "lazy"} />)}
     <div className="field-backdrop__shade" />
-    <div className="field-backdrop__ball"><img src="/media/silo-ball.gif" alt="" aria-hidden="true" /></div>
-    <div className="field-backdrop__caption"><span>THE GAME, OVER TIME</span><span>Every session adds to the picture.</span></div>
+
   </div>;
 }
 
@@ -125,7 +124,7 @@ export default function App() {
 
       <main>
         <section className="hero hero--immersive">
-          <div className="hero__wordmark" aria-label="Sinopia">sinopia<span>.</span></div>
+          <div className="hero__wordmark" aria-label="Sinopia"><span className="hero__ball-anchor"><img src="/media/hex-ball.svg" alt="" /></span>sinopia<span>.</span></div>
           <div className="hero__descriptor">intelligence for coaches</div>
           <a className="hero__start" href={SIGN_UP_URL}>Open your team notebook</a>
           <a className="hero__scroll" href="#how" aria-label="Scroll to explore"><span>SCROLL TO EXPLORE</span><i /></a>

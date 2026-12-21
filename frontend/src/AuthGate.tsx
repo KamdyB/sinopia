@@ -335,7 +335,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (coach.needs_policy_acceptance) {
     return (
       <div className="page"><div className="panel">
-        <p className="eyebrow">Sinopia by KamdyB</p><h1 className="display-title">Before you continue</h1>
+        <h1 className="display-title">Before you continue</h1>
         <p>Sinopia stores athlete training and wellness check-in information. You must make both declarations and accept the current terms before accessing the dashboard.</p>
         <label className="consent-confirmation"><input type="checkbox" checked={ageConfirmed} onChange={(event) => setAgeConfirmed(event.target.checked)} /> I am 18 years old or older.</label>
         <label className="consent-confirmation"><input type="checkbox" checked={consentConfirmed} onChange={(event) => setConsentConfirmed(event.target.checked)} /> I am authorised by my school or club to record this team's data, and I have obtained parent or guardian consent for every athlete under 18.</label>
@@ -351,7 +351,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (coach.needs_onboarding) {
     return (
       <div className="page"><div className="panel">
-        <p className="eyebrow">Sinopia by KamdyB</p><h1 className="display-title">Set up your team</h1>
+        <h1 className="display-title">Set up your team</h1>
         <p>Choose your team composition once. Sinopia uses it for registration and roster labels.</p>
         <label className="field-group__label" htmlFor="team-name">Team name</label>
         <input id="team-name" value={teamName} maxLength={120} onChange={(event) => setTeamName(event.target.value)} placeholder="e.g. U17 Football" />

@@ -53,6 +53,7 @@ export function ThemeStage({ children }: { children: ReactNode }) {
         </button>
       </header>
       <div className="theme-page">{children}</div>
+      {/* Removed the floating Silo mascot; keep navigation and theme control quiet. */}
       <button
         type="button"
         className="silo-companion"

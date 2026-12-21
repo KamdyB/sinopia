@@ -93,7 +93,7 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(".section-heading, .purpose__statement, .workflow-card, .demo, .impact__art, .impact__copy, .trust__items article"));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(".paper-note[data-scrap], .section-heading, .purpose__statement, .workflow-card, .demo, .impact__art, .impact__copy, .trust__items article"));
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     targets.forEach((target) => target.classList.add("reveal-ready"));
     const observer = new IntersectionObserver((entries) => {

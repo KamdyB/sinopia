@@ -1453,3 +1453,15 @@ a { color:var(--red); text-underline-offset:.18em; }
 .app-nav__spacer{flex:1;min-width:0}
 .dashboard-brand{font-family:"Tagesschrift",serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:400;line-height:1;color:var(--ink);text-decoration:none}
 .dashboard-brand img{display:none}
+
+/* Monochrome overrides for team categories: no pink/blue/yellow theme accents. */
+:root[data-theme="light"][data-team="girls"],:root[data-theme="light"][data-team="boys"],:root[data-theme="light"][data-team="mixed"]{--team-accent:#171916;--team-soft:#E5E1D7;--focus:#171916;}
+:root[data-theme="dark"][data-team="girls"],:root[data-theme="dark"][data-team="boys"],:root[data-theme="dark"][data-team="mixed"]{--team-accent:#F4F0E7;--team-soft:#343630;--focus:#F4F0E7;}
+:root[data-theme="dark"] .auth-route-shell .auth-panel{background-color:#20221E;color:#F4F0E7;border-color:#41433C;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+:root[data-theme="dark"] .auth-route-shell .auth-panel:before{background:linear-gradient(90deg,transparent 39px,#41433C 39px 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,#41433C 31px 32px);opacity:.42}
+:root[data-theme="dark"] .auth-route-shell .auth-panel h1,:root[data-theme="dark"] .auth-route-shell .auth-panel h2,:root[data-theme="dark"] .auth-route-shell .auth-wordmark,:root[data-theme="dark"] .auth-route-shell .auth-panel .eyebrow,:root[data-theme="dark"] .auth-route-shell .auth-panel a:not(.auth-wordmark){color:#F4F0E7}
+:root[data-theme="dark"] .auth-route-shell .auth-panel .auth-caption{color:#B7B6AD}
+:root[data-theme="dark"] .auth-route-shell .auth-panel input:not([type=checkbox]):not([type=radio]),:root[data-theme="dark"] .auth-route-shell .auth-panel .turnstile-check{background:#151613;color:#F4F0E7;border-color:#41433C}
+:root[data-theme="dark"] .auth-route-shell .auth-panel .record-btn{background:#F4F0E7;color:#171916;border-color:#F4F0E7}
+:root[data-theme="dark"] .auth-route-shell .auth-panel .copy-link{background:#20221E;color:#F4F0E7;border-color:#F4F0E7}
+:root[data-theme="dark"] .auth-route-shell .auth-panel .consent-confirmation{color:#D8D4C9}

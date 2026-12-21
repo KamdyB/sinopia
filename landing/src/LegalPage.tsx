@@ -10,7 +10,7 @@ export function LegalPage({ kind }: { kind: LegalPageKind }) {
   return (
     <div className="landing">
       <header className="nav">
-        <a className="nav__wordmark nav__brand-logo" href="/" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
+        <a className="nav__wordmark" href="/">Sinopia</a>
         <nav className="nav__links">
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

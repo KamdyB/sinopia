@@ -153,8 +153,7 @@ export default function App() {
     <div className="page">
       <div className="header-row">
         <div>
-          <a className="dashboard-brand" href="/" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
-          <p className="eyebrow">Sinopia by KamdyB</p>
+          <a className="dashboard-brand" href="/">Sinopia</a>
           <h1 className="display-title">{TEAM_TITLES[teamType]}</h1>
         </div>
         <div className="header-actions">

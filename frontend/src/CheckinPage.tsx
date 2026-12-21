@@ -100,6 +100,7 @@ export function CheckinPage({ token }: { token: string }) {
   if (done) {
     return (
       <div className="checkin">
+        <a className="checkin-brand" href="/" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
         <h1>Thank you</h1>
         <p>Your check-in reached your coach. You can close this page.</p>
       </div>

@@ -1,5 +1,6 @@
 export function LegalRoute({ terms }: { terms: boolean }) {
   return <main className="page"><section className="panel">
+    <a className="legal-brand" href="/" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
     <p className="eyebrow">Sinopia by KamdyB</p>
     <h1 className="display-title">{terms ? "Terms of use" : "Privacy notice"}</h1>
     {terms ? <>

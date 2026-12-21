@@ -1441,3 +1441,15 @@ a { color:var(--red); text-underline-offset:.18em; }
 .nav__brand-logo{display:inline-flex;align-items:center;width:clamp(110px,25vw,154px);min-height:40px}
 .nav__brand-logo img{display:block;width:100%;height:auto;max-height:48px;object-fit:contain;object-position:left center}
 @media(max-width:600px){.dashboard-brand,.legal-brand,.checkin-brand{width:clamp(105px,34vw,140px)}.nav__brand-logo{width:clamp(105px,34vw,140px)}}
+
+/* Final monochrome paper/ink system: both theme modes now switch the actual surfaces. */
+:root[data-theme="light"]{color-scheme:light;--canvas:#F4F0E7;--surface:#FFFDF7;--surface-raised:#FFFDF7;--ink:#171916;--ink-strong:#171916;--muted:#62645E;--line:#D8D4C9;--team-accent:#171916;--team-soft:#E5E1D7;--focus:#171916;--stable:#171916;--watch:#77766E;--elevated:#353631;}
+:root[data-theme="dark"]{color-scheme:dark;--canvas:#151613;--surface:#20221E;--surface-raised:#252722;--ink:#F4F0E7;--ink-strong:#F4F0E7;--muted:#B7B6AD;--line:#41433C;--team-accent:#F4F0E7;--team-soft:#343630;--focus:#F4F0E7;--stable:#F4F0E7;--watch:#B7B6AD;--elevated:#D8D4C9;}
+.auth-route-shell .auth-wordmark{font-family:"Tagesschrift",serif!important;font-size:clamp(2.2rem,7vw,3.5rem);font-weight:400;line-height:1;color:#171916;text-decoration:none;letter-spacing:0}
+.auth-route-shell .auth-panel .eyebrow,.auth-route-shell .auth-panel a:not(.auth-wordmark){color:#171916}
+.auth-route-shell .auth-panel .record-btn{background:#171916;color:#F4F0E7;border-color:#171916}
+.auth-route-shell .auth-panel .copy-link{background:#F4F0E7;color:#171916;border-color:#171916}
+.theme-control{width:auto!important;min-width:88px!important;max-width:120px;padding:.45rem .7rem!important;border:1px solid var(--line)!important;border-radius:2px!important;background:var(--surface)!important;color:var(--ink)!important;font:600 .78rem/1.2 "Manrope",sans-serif!important;box-shadow:none!important}
+.app-nav__spacer{flex:1;min-width:0}
+.dashboard-brand{font-family:"Tagesschrift",serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:400;line-height:1;color:var(--ink);text-decoration:none}
+.dashboard-brand img{display:none}

@@ -686,3 +686,17 @@ html,body,#root{min-height:100%;background:#243B2E}
 @keyframes sinopia-auth-paper{0%{opacity:0;clip-path:circle(2% at 50% 50%);transform:translateY(28px) rotate(-.25deg)}60%{clip-path:circle(100% at 50% 50%)}100%{opacity:1;clip-path:none;transform:translateY(0) rotate(-.25deg)}}
 @media(max-width:600px){.auth-field-slideshow img,.auth-page .field-backdrop__image{object-position:50% 35%}.auth-route-shell .page{padding:1rem;padding-top:4.5rem;padding-bottom:max(1rem,env(safe-area-inset-bottom))}.auth-route-shell .auth-panel{margin:1rem auto;padding:1.15rem 1.05rem 1.35rem;width:100%;border-radius:2px 16px 3px 14px}.auth-route-shell .auth-panel:before{background:linear-gradient(90deg,transparent 27px,rgba(163,67,95,.18) 27px 28px,transparent 28px),repeating-linear-gradient(transparent 0 29px,rgba(36,59,46,.08) 29px 30px)}.auth-route-shell .auth-panel .display-title{font-size:clamp(2.05rem,9vw,2.8rem)}}
 @media(prefers-reduced-motion:reduce){.auth-field-slideshow img,.auth-page .field-backdrop__image{animation:none;opacity:1}.auth-field-slideshow img:not(:first-child),.auth-page .field-backdrop__image:not(:first-child){display:none}.auth-opening-ball{display:none}.auth-route-shell .auth-panel{opacity:1;clip-path:none;transform:none;animation:none}}
+
+/* Shared monochrome field/notebook system across light and dark modes. */
+:root[data-theme="light"]{color-scheme:light;--primary:#171916;--primary-ink:#F4F0E7;--accent:#171916;--ink:#171916;--ink-strong:#171916;--muted:#62645E;--line:#D8D4C9;--card:#FFFDF7;--night:#171916;--night-ink:#F4F0E7;--surface:#F4F0E7;}
+:root[data-theme="dark"]{color-scheme:dark;--primary:#F4F0E7;--primary-ink:#171916;--accent:#F4F0E7;--ink:#F4F0E7;--ink-strong:#F4F0E7;--muted:#B7B6AD;--line:#41433C;--card:#20221E;--night:#F4F0E7;--night-ink:#171916;--surface:#151613;}
+.nav__wordmark,.brand{font-family:"Tagesschrift",serif!important;font-weight:400!important;font-size:clamp(1.65rem,3vw,2.25rem)!important;letter-spacing:0!important;color:var(--ink-strong);text-decoration:none}
+.theme-toggle--field{width:auto!important;min-width:90px!important;height:42px!important;min-height:42px!important;padding:.45rem .7rem!important;border-radius:2px!important;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;font:600 .78rem/1.2 "Manrope",sans-serif!important;box-shadow:none!important;backdrop-filter:none!important}
+.theme-toggle svg{display:none!important}
+.workflow-card__icon{display:none!important}
+.brand__mark{display:none!important}
+:root[data-theme="light"] .hero__visual,:root[data-theme="dark"] .hero__visual,:root[data-theme="light"] .impact__art,:root[data-theme="dark"] .impact__art{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
+:root[data-theme="light"] .pitch-mark,:root[data-theme="dark"] .pitch-mark{color:var(--ink);opacity:.25}
+:root[data-theme="light"] .visual__ball,:root[data-theme="dark"] .visual__ball{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+:root[data-theme="light"] .visual__caption,:root[data-theme="dark"] .visual__caption{color:var(--ink);border-color:var(--line)}
+:root[data-theme="light"] .visual__caption span:last-child,:root[data-theme="dark"] .visual__caption span:last-child{color:var(--muted)}

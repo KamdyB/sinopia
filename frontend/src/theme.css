@@ -1428,3 +1428,8 @@ a { color:var(--red); text-underline-offset:.18em; }
 @keyframes sinopia-paper-arrive{0%{opacity:0;clip-path:circle(2% at 50% 50%);transform:translateY(28px) rotate(-.25deg)}60%{clip-path:circle(100% at 50% 50%)}100%{opacity:1;clip-path:none;transform:translateY(0) rotate(-.25deg)}}
 @media(max-width:600px){.auth-field-slideshow img{object-position:50% 35%}.auth-route-shell .page{padding:1rem;padding-top:4.5rem;padding-bottom:max(1rem,env(safe-area-inset-bottom))}.auth-route-shell .auth-panel{margin:1rem auto;padding:1.15rem 1.05rem 1.35rem;width:100%;border-radius:2px 16px 3px 14px}.auth-route-shell .auth-panel:before{background:linear-gradient(90deg,transparent 27px,rgba(163,67,95,.18) 27px 28px,transparent 28px),repeating-linear-gradient(transparent 0 29px,rgba(36,59,46,.08) 29px 30px)}.auth-route-shell .auth-panel .display-title{font-size:clamp(2.05rem,9vw,2.8rem)}}
 @media(prefers-reduced-motion:reduce){.auth-field-slideshow img{animation:none;opacity:1}.auth-field-slideshow img:not(:first-child){display:none}.auth-opening-ball{display:none}.auth-route-shell .auth-panel{opacity:1;clip-path:none;transform:none;animation:none}}
+
+/* Auth brand lockup sizing */
+.auth-route-shell .auth-wordmark{display:inline-flex;align-items:center;width:clamp(116px,30vw,170px);height:auto;margin:0 0 1.2rem;text-decoration:none}
+.auth-route-shell .auth-wordmark img{display:block;width:100%;height:auto;max-height:78px;object-fit:contain;object-position:left center}
+@media(max-width:600px){.auth-route-shell .auth-wordmark{width:clamp(108px,34vw,145px);margin-bottom:.8rem}}

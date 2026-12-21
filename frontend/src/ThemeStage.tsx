@@ -40,16 +40,7 @@ export function ThemeStage({ children }: { children: ReactNode }) {
           aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           aria-pressed={theme === "dark"}
         >
-          {theme === "light" ? (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.2" />
-              <path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
-            </svg>
-          )}
+          {theme === "light" ? "Dark mode" : "Light mode"}
         </button>
       </header>
       <div className="theme-page">{children}</div>

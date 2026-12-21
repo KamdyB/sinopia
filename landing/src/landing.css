@@ -652,3 +652,37 @@ html,body,#root{min-height:100%;background:#243B2E}
 @keyframes sinopia-wordmark-reveal{from{opacity:0;clip-path:circle(5% at 50% 50%);transform:translateY(16px)}to{opacity:1;clip-path:circle(100% at 50% 50%);transform:translateY(0)}}
 @media(max-width:600px){.field-backdrop__image{object-position:50% 36%!important}.hero__wordmark{font-size:clamp(3.6rem,17vw,5.5rem)}.paper-note[data-scrap]{width:calc(100% - 2rem);margin:3rem 1rem;padding:1.25rem 1rem;background-image:linear-gradient(90deg,transparent 28px,rgba(163,67,95,.18) 28px 29px,transparent 29px),repeating-linear-gradient(transparent 0 29px,rgba(36,59,46,.1) 29px 30px)}.paper-note[data-scrap]:nth-of-type(even){margin-left:1rem;width:calc(100% - 2rem)}.paper-note[data-scrap]:before{left:.9rem;width:2.2rem;height:2.2rem;top:-1.1rem}.paper-note[data-scrap]:after{width:3rem;right:1rem}.impact[data-scrap]{grid-template-columns:1fr}.demo-section--notebook[data-scrap]{margin-inline:1rem;width:calc(100% - 2rem)}}
 @media(prefers-reduced-motion:reduce){.hero__ball-anchor,.hero__wordmark{animation:none;opacity:1;clip-path:none}.field-backdrop__image{transition:none}}
+
+/* Fixed field slideshow is mounted once and shared by landing + auth route. */
+.auth-field-slideshow,.auth-page .field-backdrop{position:fixed;inset:0;z-index:-2;width:100%;height:100svh;overflow:hidden;pointer-events:none;background:#243B2E}
+.auth-field-slideshow img,.auth-page .field-backdrop__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:none;opacity:0;animation:sinopia-auth-crossfade 25s infinite}
+.auth-field-slideshow img:nth-child(1),.auth-page .field-backdrop__image:nth-child(1){animation-delay:0s}
+.auth-field-slideshow img:nth-child(2),.auth-page .field-backdrop__image:nth-child(2){animation-delay:5s}
+.auth-field-slideshow img:nth-child(3),.auth-page .field-backdrop__image:nth-child(3){animation-delay:10s}
+.auth-field-slideshow img:nth-child(4),.auth-page .field-backdrop__image:nth-child(4){animation-delay:15s}
+.auth-field-slideshow img:nth-child(5),.auth-page .field-backdrop__image:nth-child(5){animation-delay:20s}
+.auth-field-shade,.auth-page .field-backdrop__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,25,14,.12),rgba(12,25,14,.06) 32%,rgba(12,25,14,.55))}
+.auth-opening-ball{position:fixed;z-index:-1;top:50%;left:50%;width:clamp(70px,19vw,140px);aspect-ratio:1;transform:translate(-50%,-50%);animation:sinopia-auth-ball 1.45s cubic-bezier(.2,.75,.2,1) both;pointer-events:none;filter:drop-shadow(0 14px 28px rgba(0,0,0,.38))}
+.auth-opening-ball img{width:100%;height:100%;object-fit:contain}
+.auth-route-shell{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#243B2E;color:#F4F0E7}
+.auth-route-shell .page{position:relative;z-index:2;min-height:100svh;display:grid;align-items:center;padding:clamp(1rem,4vw,3rem)}
+.auth-route-shell .auth-panel{position:relative;width:min(100%,530px);margin:clamp(3rem,8vh,5rem) auto;padding:clamp(1.25rem,5vw,2.6rem);border:1px solid rgba(36,59,46,.22);border-radius:2px 22px 3px 18px;background-color:#F4F0E7;color:#171916;box-shadow:0 24px 80px rgba(0,0,0,.28);transform:translateY(28px) rotate(-.25deg);opacity:0;animation:sinopia-auth-paper 1.1s .25s cubic-bezier(.16,.84,.24,1) forwards}
+.auth-route-shell .auth-panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,transparent 39px,rgba(163,67,95,.22) 39px 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,rgba(36,59,46,.09) 31px 32px);opacity:.45}
+.auth-route-shell .auth-panel>*{position:relative;z-index:1}
+.auth-route-shell .auth-panel h1,.auth-route-shell .auth-panel h2,.auth-route-shell .auth-wordmark{font-family:"Tagesschrift",serif;font-weight:400;letter-spacing:0;color:#171916}
+.auth-route-shell .auth-panel .display-title{max-width:16ch;font-size:clamp(2.2rem,7vw,3.5rem);line-height:1.02;margin:.6rem 0 1rem}
+.auth-route-shell .auth-panel .eyebrow{font-family:"Manrope",sans-serif;color:#a3435f}
+.auth-route-shell .auth-panel .auth-caption{color:#5e625a}
+.auth-route-shell .auth-panel a:not(.auth-wordmark){color:#a3435f}
+.auth-route-shell .auth-panel input:not([type=checkbox]):not([type=radio]){background:#fffdf7;border:1px solid rgba(36,59,46,.24);color:#171916}
+.auth-route-shell .auth-panel .turnstile-check{background:#fffdf7;border-color:rgba(36,59,46,.2)}
+.auth-route-shell .auth-panel .record-btn{background:#a3435f;color:#F4F0E7;border-radius:4px 12px 4px 12px}
+.auth-route-shell .auth-panel .copy-link{color:#243B2E;border-radius:3px 10px 3px 10px}
+.auth-route-shell .auth-panel #sinopia-google-identity{margin:1rem 0;max-width:100%}
+.auth-route-shell .auth-panel #sinopia-google-identity iframe{max-width:100%}
+.auth-route-shell .auth-panel .consent-confirmation{color:#34352f;line-height:1.6}
+@keyframes sinopia-auth-crossfade{0%,18%{opacity:1}20%,100%{opacity:0}}
+@keyframes sinopia-auth-ball{0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}55%{opacity:1;transform:translate(-50%,-50%) scale(.52) rotate(160deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.16) rotate(280deg)}}
+@keyframes sinopia-auth-paper{0%{opacity:0;clip-path:circle(2% at 50% 50%);transform:translateY(28px) rotate(-.25deg)}60%{clip-path:circle(100% at 50% 50%)}100%{opacity:1;clip-path:none;transform:translateY(0) rotate(-.25deg)}}
+@media(max-width:600px){.auth-field-slideshow img,.auth-page .field-backdrop__image{object-position:50% 35%}.auth-route-shell .page{padding:1rem;padding-top:4.5rem;padding-bottom:max(1rem,env(safe-area-inset-bottom))}.auth-route-shell .auth-panel{margin:1rem auto;padding:1.15rem 1.05rem 1.35rem;width:100%;border-radius:2px 16px 3px 14px}.auth-route-shell .auth-panel:before{background:linear-gradient(90deg,transparent 27px,rgba(163,67,95,.18) 27px 28px,transparent 28px),repeating-linear-gradient(transparent 0 29px,rgba(36,59,46,.08) 29px 30px)}.auth-route-shell .auth-panel .display-title{font-size:clamp(2.05rem,9vw,2.8rem)}}
+@media(prefers-reduced-motion:reduce){.auth-field-slideshow img,.auth-page .field-backdrop__image{animation:none;opacity:1}.auth-field-slideshow img:not(:first-child),.auth-page .field-backdrop__image:not(:first-child){display:none}.auth-opening-ball{display:none}.auth-route-shell .auth-panel{opacity:1;clip-path:none;transform:none;animation:none}}

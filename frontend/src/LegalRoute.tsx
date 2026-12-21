@@ -1,7 +1,7 @@
 export function LegalRoute({ terms }: { terms: boolean }) {
   return <main className="page"><section className="panel">
-    <a className="legal-brand" href="/" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
-    <p className="eyebrow">Sinopia by KamdyB</p>
+    <a className="legal-brand" href="/">Sinopia</a>
+    <p className="eyebrow">Privacy and account information</p>
     <h1 className="display-title">{terms ? "Terms of use" : "Privacy notice"}</h1>
     {terms ? <>
       <p>Sinopia is a workload-monitoring aid. It does not provide medical advice, diagnosis, or injury prediction. Coaches remain responsible for decisions and should refer health concerns to qualified professionals.</p>

@@ -46,7 +46,7 @@ export function ThemeStage({ children }: { children: ReactNode }) {
   return (
     <div className="theme-stage">
       <header className="app-nav">
-        <span className="app-nav__spacer" aria-hidden="true" />
+        <a className="sinopia-mark" href="/" aria-label="Sinopia home"><span>S</span><img src="/media/hex-ball.svg" alt="" /></a>
         <button
           type="button"
           className="theme-control"
@@ -54,7 +54,7 @@ export function ThemeStage({ children }: { children: ReactNode }) {
           aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           aria-pressed={theme === "dark"}
         >
-          {theme === "light" ? "Dark mode" : "Light mode"}
+          {theme === "light" ? "Dark" : "Light"}
         </button>
       </header>
       <div className="theme-page">{children}</div>

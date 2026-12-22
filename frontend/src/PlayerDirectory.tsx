@@ -66,7 +66,7 @@ export function PlayerDirectory({
 
   return (
     <div className="panel player-directory">
-      <p className="section-title">Team directory</p>
+      <div className="panel-heading"><div><p className="panel-eyebrow">ROSTER</p><h2 className="section-title">Team directory</h2></div><span className="panel-heading__meta">{players.length} athletes</span></div>
       <div className="field-group roster-search">
         <label className="field-group__label" htmlFor="player-search">Find an athlete</label>
         <input id="player-search" type="search" value={query} placeholder="Search initials or team code"

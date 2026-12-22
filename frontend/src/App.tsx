@@ -1,5 +1,5 @@
 // frontend/src/App.tsx
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";\nimport { CoachSession, fetchCoachSession } from "./api";
 import { AthleteStatus, HistoryPoint, Player, TeamType } from "./types";\nimport { CoachSession, fetchCoachSession } from "./api";
 import { InstallButton } from "./InstallButton";
 import { acknowledgePain, createCheckinToken, deletePlayer, exportTeamData, fetchCoachSession, fetchPlayerHistory, fetchPlayers, fetchTeamStatuses, registerPlayer } from "./api";
@@ -36,7 +36,7 @@ export default function App() {
   const [exportError, setExportError] = useState<string | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [dataLoading, setDataLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);
+  const [statusFilter, setStatusFilter] = useState<string | null>(null);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);
 
   useEffect(() => {
     let cancelled = false;

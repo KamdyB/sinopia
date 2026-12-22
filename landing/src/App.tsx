@@ -9,7 +9,7 @@ const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL as string | undefined;
 
 const FIELD_IMAGES = [1, 2, 3, 4, 5].map((n) => `/media/field-${n}.webp`);
 
-function FieldBackdrop() {
+function useScrollReveal() {\n  useEffect(() => {\n    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;\n    const targets = ".section, .hero__visual, .workflow-card, .demo-chart, .demo-score, .impact__art, .trust__items article, .footer__top";\n    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { (entry.target as HTMLElement).dataset.reveal = "visible"; observer.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });\n    const scan = (root: ParentNode) => root.querySelectorAll<HTMLElement>(targets).forEach((node) => { if (!node.dataset.reveal) { node.dataset.reveal = "pending"; observer.observe(node); } });\n    scan(document);\n    const mutation = new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => { if (node instanceof HTMLElement) { if (node.matches(targets)) { node.dataset.reveal = "pending"; observer.observe(node); } scan(node); } }));\n    mutation.observe(document.body, { childList: true, subtree: true });\n    return () => { observer.disconnect(); mutation.disconnect(); };\n  }, []);\n}\n\nfunction FieldBackdrop() {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const timer = window.setInterval(() => setActive((current) => (current + 1) % FIELD_IMAGES.length), 5000);

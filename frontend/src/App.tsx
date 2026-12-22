@@ -1,16 +1,14 @@
 // frontend/src/App.tsx
 import { useEffect, useState } from "react";
-import { CoachSession, fetchCoachSession } from "./api";
 import { AthleteStatus, HistoryPoint, Player, TeamType } from "./types";
-import { CoachSession, fetchCoachSession } from "./api";
 import { InstallButton } from "./InstallButton";
-import { CoachSession, acknowledgePain, createCheckinToken, deletePlayer, exportTeamData, fetchCoachSession, fetchPlayerHistory, fetchPlayers, fetchTeamStatuses, registerPlayer } from "./api";
 import { SessionEntryForm } from "./SessionEntryForm";
 import { PlayerDirectory } from "./PlayerDirectory";
 import { PlayerHistory } from "./PlayerHistory";
 import { DashboardTable } from "./DashboardTable";
 import { Glossary } from "./Glossary";
 import { TeamSessionControl } from "./TeamSessionControl";
+import { CoachSession, acknowledgePain, createCheckinToken, deletePlayer, exportTeamData, fetchCoachSession, fetchPlayerHistory, fetchPlayers, fetchTeamStatuses, registerPlayer } from "./api";
 
 const TEAM_TITLES: Record<TeamType, string> = {
   girls: "Girls team status",

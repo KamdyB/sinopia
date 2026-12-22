@@ -718,3 +718,9 @@ body { transition:background-color .45s ease,color .45s ease; }
 :root[data-theme="light"] .nav { background:color-mix(in srgb,#F4F0E7 88%,transparent); }
 :root[data-theme="dark"] .nav { background:color-mix(in srgb,#151613 88%,transparent); }
 @media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto} [data-reveal="pending"] {opacity:1;transform:none;filter:none;transition:none} .field-backdrop__image {transform:none;transition:none} }
+
+/* Tagesschrift-only type system and matching Sinopia wordmark. */
+:root{--font-body:"Tagesschrift",serif;--font-display:"Tagesschrift",serif}
+body,button,input,select,textarea,label,.nav__cta,.btn,.eyebrow,.hero-sub,.hero__descriptor,.hero__scroll,.paper-note p,.workflow-card p,.footer__top,.footer__bottom{font-family:"Tagesschrift",serif!important}
+h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!important;font-weight:400!important;letter-spacing:0!important}
+.nav__wordmark{display:inline-flex;align-items:center;gap:.35rem}.nav__wordmark:before{content:"S";font:2.35rem/.8 "Tagesschrift",serif;display:inline-block;color:var(--ink)}.nav__wordmark:after{content:"";width:12px;height:12px;background:url('/media/hex-ball.svg') center/contain no-repeat;filter:brightness(0);margin-left:-.55rem;margin-bottom:-.4rem}:root[data-theme="dark"] .nav__wordmark:after{filter:brightness(0) invert(1)}

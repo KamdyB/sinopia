@@ -1,5 +1,5 @@
 // frontend/src/App.tsx
-import { useEffect, useState } from "react";\nimport { CoachSession, fetchCoachSession } from "./api";
+import { useEffect, useState } from "react";\nimport { CoachSession, fetchCoachSession } from "./api";\nimport { CoachSession, fetchCoachSession } from "./api";
 import { AthleteStatus, HistoryPoint, Player, TeamType } from "./types";\nimport { CoachSession, fetchCoachSession } from "./api";
 import { InstallButton } from "./InstallButton";
 import { acknowledgePain, createCheckinToken, deletePlayer, exportTeamData, fetchCoachSession, fetchPlayerHistory, fetchPlayers, fetchTeamStatuses, registerPlayer } from "./api";
@@ -36,7 +36,7 @@ export default function App() {
   const [exportError, setExportError] = useState<string | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [dataLoading, setDataLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);
+  const [statusFilter, setStatusFilter] = useState<string | null>(null);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n  useEffect(() => { let cancelled = false; fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined); return () => { cancelled = true; }; }, []);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -151,17 +151,13 @@ export default function App() {
 
   return (
     <div className="page">
-      <div className="header-row">
-        <div>
-          <a className="dashboard-brand" href="/">Sinopia</a>
-          <h1 className="display-title">{TEAM_TITLES[teamType]}</h1>
+      <div className="dashboard-heading">
+        <div className="dashboard-heading__copy">
+          <p className="dashboard-kicker">SEASON WORKSPACE <span>{TODAY}</span></p>
+          <h1 className="display-title">{coach?.team_name || "Your team"}<span className="dashboard-heading__subtitle">{TEAM_TITLES[teamType]}</span></h1>
+          <p className="dashboard-intro">A season, seen clearly. Keep the record moving.</p>
         </div>
-        <div className="header-actions">
-          <p className="today-date">{TODAY}</p>
-          <InstallButton />
-          <button type="button" className="copy-link" onClick={() => void handleExport("csv")}>Export CSV</button>
-          <button type="button" className="copy-link" onClick={() => void handleExport("json")}>Export JSON</button>
-        </div>
+        <div className="dashboard-heading__actions"><InstallButton /><details className="data-menu"><summary>Profile &amp; data</summary><div className="data-menu__panel"><p><strong>{coach?.display_name || "Coach profile"}</strong><span>{coach?.email || ""}</span></p><button type="button" className="copy-link" onClick={() => void handleExport("csv")}>Export CSV</button><button type="button" className="copy-link" onClick={() => void handleExport("json")}>Export JSON</button><a href="/delete-account">Account settings</a></div></details></div>
       </div>
       {dataError && <p className="form-error" role="alert">{dataError}</p>}
       {(!teamReady || dataLoading) && <p className="empty-note" role="status">Loading team records…</p>}

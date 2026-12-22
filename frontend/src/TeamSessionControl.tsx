@@ -51,7 +51,7 @@ export function TeamSessionControl() {
   };
 
   return <section className="panel">
-    <p className="section-title">Athlete effort check-in</p>
+    <div className="panel-heading"><div><p className="panel-eyebrow">TEAM RITUAL</p><h2 className="section-title">Effort check-in</h2></div></div>
     {session ? <>
       <p>Team session open · {session.session_date} · {session.duration_minutes} minutes. Athlete check-in links ask for an effort rating while this session is open.</p>
       <button type="button" className="record-btn" onClick={() => void close()} disabled={busy}>{busy ? "Saving…" : "Close team session"}</button>

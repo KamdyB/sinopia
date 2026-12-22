@@ -1,6 +1,6 @@
 // frontend/src/App.tsx
 import { useEffect, useState } from "react";
-import { AthleteStatus, HistoryPoint, Player, TeamType } from "./types";
+import { AthleteStatus, HistoryPoint, Player, TeamType } from "./types";\nimport { CoachSession, fetchCoachSession } from "./api";
 import { InstallButton } from "./InstallButton";
 import { acknowledgePain, createCheckinToken, deletePlayer, exportTeamData, fetchCoachSession, fetchPlayerHistory, fetchPlayers, fetchTeamStatuses, registerPlayer } from "./api";
 import { SessionEntryForm } from "./SessionEntryForm";
@@ -36,7 +36,7 @@ export default function App() {
   const [exportError, setExportError] = useState<string | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [dataLoading, setDataLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string | null>(null);\n  const [coach, setCoach] = useState<CoachSession | null>(null);\n\n  useEffect(() => {\n    let cancelled = false;\n    fetchCoachSession().then((session) => { if (!cancelled) setCoach(session); }).catch(() => undefined);\n    return () => { cancelled = true; };\n  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -177,7 +177,7 @@ export default function App() {
             />
           )}
           <section className="panel" aria-labelledby="team-picture-title">
-            <p className="section-title" id="team-picture-title">Team picture</p>
+            <div className="panel-heading"><div><p className="panel-eyebrow">AT A GLANCE</p><h2 className="section-title" id="team-picture-title">Team overview</h2></div><span className="panel-heading__meta">{statuses.length} records</span></div>
             <p className="empty-note">Select a bar to focus the roster on that recorded status. These are monitoring prompts, not medical conclusions.</p>
             {dataLoading ? <p className="empty-note">Loading team picture…</p> : dataError ? null : statuses.length === 0 ? (
               <p className="empty-note">Your team picture will appear after athletes are registered and status records are available.</p>
@@ -220,7 +220,7 @@ export default function App() {
           </section>
           <PlayerDirectory players={players} statuses={statuses} onAdd={handleAddPlayer} onCreateCheckinLink={handleCreateCheckinLink} onDeletePlayer={handleDeletePlayer} />
           <div className="panel">
-            <p className="section-title">Team status{statusFilter ? " · " + (statusGroups.find((group) => group.level === statusFilter)?.label ?? statusFilter) : ""}</p>
+            <div className="panel-heading"><div><p className="panel-eyebrow">CURRENT MONITORING</p><h2 className="section-title">Status analysis{statusFilter ? " · " + (statusGroups.find((group) => group.level === statusFilter)?.label ?? statusFilter) : ""}</h2></div></div>
             {!dataLoading && !dataError && statuses.length === 0 ? (
               <p className="empty-note">
                 No athletes registered yet. Add each athlete once in the directory.

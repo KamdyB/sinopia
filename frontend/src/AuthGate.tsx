@@ -289,7 +289,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
         <div className="auth-field-slideshow" aria-hidden="true"><img src="/media/field-1.webp" alt="" /><img src="/media/field-2.webp" alt="" /><img src="/media/field-3.webp" alt="" /><img src="/media/field-4.webp" alt="" /><img src="/media/field-5.webp" alt="" /><span className="auth-field-shade" /></div>
       <div className="auth-opening-ball" aria-hidden="true"><img src="/media/hex-ball.svg" alt="" /></div>
       <div className="page"><div className="panel auth-panel">
-        <a className="auth-wordmark" href={import.meta.env.VITE_LEGAL_BASE_URL || "/"}>Sinopia</a>
+        <a className="auth-wordmark" href={import.meta.env.VITE_LEGAL_BASE_URL || "/"} aria-label="Sinopia home"><span className="auth-wordmark__s">S</span><img className="auth-wordmark__ball" src="/media/hex-ball.svg" alt="" /><span className="auth-wordmark__name">Sinopia</span></a>
         <p className="auth-caption">A clearer picture, one session at a time.</p>
         <p className="eyebrow">COACH SPACE</p>
         <InstallButton />
@@ -369,11 +369,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   return (
     <div>
-      <div className="auth-toolbar">
-        <span>{coach.display_name}</span>
-        <button type="button" className="copy-link" disabled={busy} onClick={handleSignOut}>Sign out</button>
-        <button type="button" className="copy-link" disabled={busy} onClick={() => setDeletionMode(true)}>Delete account and team data</button>
-      </div>
+      <details className="coach-profile">
+        <summary><span className="coach-profile__avatar">{coach.display_name.trim().charAt(0).toUpperCase()}</span><span className="coach-profile__identity"><strong>{coach.display_name}</strong><small>{coach.team_name || "Coach account"}</small></span></summary>
+        <div className="coach-profile__body"><p>{coach.email}</p><button type="button" className="copy-link" disabled={busy} onClick={handleSignOut}>Sign out</button><button type="button" className="copy-link" disabled={busy} onClick={() => setDeletionMode(true)}>Account deletion</button></div>
+      </details>
       {deletionMode ? <DeleteAccountConfirmation onCancel={() => setDeletionMode(false)} onDelete={handleDeleteAccount} /> : children}
       {error && <p className="form-error">{error}</p>}
     </div>

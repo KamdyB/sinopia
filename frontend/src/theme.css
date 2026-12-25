@@ -28,10 +28,10 @@
   --focus: #a3435f;
   --stable: #1FA06B;
   --watch: #D98200;
-  --elevated: #C8102E;
+  --elevated: #a3435f;
   --stable-text: #126B47;
   --watch-text: #805000;
-  --elevated-text: #A10D25;
+  --elevated-text: #a3435f;
 }
 :root[data-team="girls"] { --team-accent: #FF1688; --team-soft: #FFE0EF; --focus: #C90065; }
 :root[data-team="boys"] { --team-accent: #2F80ED; --team-soft: #DCEBFF; --focus: #1E5FB7; }
@@ -57,7 +57,7 @@
   --focus: #d9708f;
   --stable: #1FA06B;
   --watch: #D98200;
-  --elevated: #C8102E;
+  --elevated: #a3435f;
   --stable-text: #65D8A5;
   --watch-text: #FFC266;
   --elevated-text: #FF7A8D;
@@ -1503,3 +1503,8 @@ body{font-family:var(--font-body)!important;background:var(--canvas);color:var(-
 button,a,.panel,.metric-block,.athlete-row{transition:color .18s ease,background-color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
 button:hover:not(:disabled),a:hover{transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-motion],button,a,.panel,.metric-block,.athlete-row{transition:none!important;animation:none!important}[data-motion]:not([data-motion="visible"]){opacity:1;transform:none}}
+
+/* Spiral binding: punched holes and a subtle grey wire at the notebook edge. */
+.page:after,.dashboard:after,.checkin-page:after,.legal-page:after{content:"";position:fixed;top:0;bottom:0;left:0;width:39px;z-index:0;pointer-events:none;background:radial-gradient(circle at 18px 18px,rgba(99,103,95,.38) 0 4px,transparent 4.5px) 0 0/36px 36px repeat-y,linear-gradient(90deg,transparent 0 13px,rgba(115,118,110,.32) 13px 15px,transparent 15px 22px,rgba(115,118,110,.25) 22px 24px,transparent 24px);opacity:.7}
+.page,.dashboard,.checkin-page,.legal-page{background-image:linear-gradient(90deg,transparent 39px,rgba(163,67,95,.19) 39px 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,rgba(36,59,46,.065) 31px 32px)}
+:root[data-theme="dark"] .page,:root[data-theme="dark"] .dashboard,:root[data-theme="dark"] .checkin-page,:root[data-theme="dark"] .legal-page{background-image:linear-gradient(90deg,transparent 39px,rgba(217,112,143,.22) 39px 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,rgba(244,240,231,.045) 31px 32px)}

@@ -109,7 +109,18 @@ function SiloBall() {
   </>;
 }
 
-function BallCursor() {\n  useEffect(() => {\n    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;\n    const cursor = document.createElement("img"); cursor.src = "/media/hex-ball.svg"; cursor.alt = ""; cursor.setAttribute("aria-hidden", "true"); cursor.className = "sinopia-ball-cursor"; document.body.appendChild(cursor); document.body.classList.add("sinopia-cursor-active");\n    const move = (event: PointerEvent) => { cursor.style.transform = `translate3d(${event.clientX - 16}px,${event.clientY - 16}px,0) rotate(${event.clientX * .3}deg)`; cursor.classList.toggle("is-hover", !!(event.target as HTMLElement)?.closest?.("a,button,summary")); };\n    window.addEventListener("pointermove", move, { passive: true });\n    return () => { window.removeEventListener("pointermove", move); cursor.remove(); document.body.classList.remove("sinopia-cursor-active"); };\n  }, []);\n  return null;\n}\n\nfunction PitchMark() {
+function BallCursor() {
+  useEffect(() => {
+    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cursor = document.createElement("img"); cursor.src = "/media/hex-ball.svg"; cursor.alt = ""; cursor.setAttribute("aria-hidden", "true"); cursor.className = "sinopia-ball-cursor"; document.body.appendChild(cursor); document.body.classList.add("sinopia-cursor-active");
+    const move = (event: PointerEvent) => { cursor.style.transform = `translate3d(${event.clientX - 16}px,${event.clientY - 16}px,0) rotate(${event.clientX * .3}deg)`; cursor.classList.toggle("is-hover", !!(event.target as HTMLElement)?.closest?.("a,button,summary")); };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => { window.removeEventListener("pointermove", move); cursor.remove(); document.body.classList.remove("sinopia-cursor-active"); };
+  }, []);
+  return null;
+}
+
+function PitchMark() {
   return <svg className="pitch-mark" viewBox="0 0 360 250" fill="none" aria-hidden="true">
     <rect x="18" y="18" width="324" height="214" rx="5" />
     <path d="M180 18V232M18 125H342" />
@@ -213,7 +224,9 @@ export default function App() {
           </div>
       </main>
 
-      <SiloBall />\n      <BallCursor />\n      <footer className="footer" id="footer">
+      <SiloBall />
+      <BallCursor />
+      <footer className="footer" id="footer">
         <div className="footer__top"><a className="brand" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--footer" src="/sinopia-lockup.svg" alt="" />Sinopia</a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
         <details className="sources-box"><summary>Research and references</summary><ol className="sources">{SOURCES.map((s, i) => <li key={i}>{s.text}{" "}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Read source</a>}</li>)}</ol></details>
         <nav className="nav__links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a></nav>

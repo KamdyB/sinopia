@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import FieldBackground from "../../shared/FieldBackground";
+import FieldBackground from "./FieldBackground";
 import { LiveDemo } from "./LiveDemo";
 import { LegalPage } from "./LegalPage";
 

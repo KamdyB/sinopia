@@ -726,6 +726,10 @@ h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!
 .nav__wordmark{display:inline-flex;align-items:center;gap:.35rem}.nav__wordmark:before{content:"S";font:2.35rem/.8 "Tagesschrift",serif;display:inline-block;color:var(--ink)}.nav__wordmark:after{content:"";width:12px;height:12px;background:url('/media/hex-ball.svg') center/contain no-repeat;filter:brightness(0);margin-left:-.55rem;margin-bottom:-.4rem}:root[data-theme="dark"] .nav__wordmark:after{filter:brightness(0) invert(1)}
 
 
+
+/* Kit font assets. */
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Tagesschrift"; src: url("/fonts/tagesschrift.woff2") format("woff2"); font-display: swap; }
 /* Canonical identity: use the shared Sinopia S-and-ball vector mark in every brand placement. */
 .sinopia-logo { display:block; object-fit:contain; }
 .sinopia-logo--nav { width:2.05rem; height:2.05rem; flex:0 0 auto; }

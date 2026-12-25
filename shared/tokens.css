@@ -1,14 +1,19 @@
 /* Sinopia visual tokens: matched to the supplied design kit. */
 :root {
+  --font-display: "Tagesschrift", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --red-dark: #d9708f;
+  --paper-dark: #151813;
+  --ink-dark: #F4F0E7;
   --paper: #F4F0E7;
   --ink: #171916;
-  --red: #AD0000;
+  --red: #a3435f;
   --forest: #243B2E;
   --pitch: #243B2E;
   --moss: #687A58;
   --card: #fbf8f1;
   --line: rgba(23,25,22,.14);
-  --team-u15: #ad0000;
+  --team-u15: #a3435f;
   --team-u16: #1f5f8b;
   --team-u17: #2e7d4f;
   --radius: 14px;
@@ -21,3 +26,5 @@
   --radius-pill: 999px; --control-height: 44px;
   --control-padding-x: 16px; --container-width: 1200px;
 }
+
+:root[data-theme="dark"] { --red: var(--red-dark); --paper: var(--paper-dark); --ink: var(--ink-dark); --card: #20241e; --line: rgba(244,240,231,.18); }

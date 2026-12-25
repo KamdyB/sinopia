@@ -227,6 +227,7 @@ export default function App() {
 
       <SiloBall />
       <BallCursor />
+      <section className="section paper-note paper-note--06" aria-labelledby="free-title" data-scrap="06" id="free-now"><p className="eyebrow">A simple starting point</p><h2 id="free-title">Free for coaches now.</h2><p>Keep the record close to the team. More tools are coming as the season moves forward.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></section>
       <footer className="footer" id="footer">
         <div className="footer__top"><a className="brand" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--footer" src="/sinopia-lockup.svg" alt="" />Sinopia</a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
         <details className="sources-box"><summary>Research and references</summary><ol className="sources">{SOURCES.map((s, i) => <li key={i}>{s.text}{" "}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Read source</a>}</li>)}</ol></details>

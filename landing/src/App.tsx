@@ -117,6 +117,26 @@ function SiloBall() {
   </button>;
 }
 
+function BallCursor() {
+  useEffect(() => {
+    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cursor = document.createElement("img");
+    cursor.src = "/media/hex-ball.svg";
+    cursor.alt = "";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.className = "sinopia-ball-cursor";
+    document.body.appendChild(cursor);
+    document.body.classList.add("sinopia-cursor-active");
+    const move = (event: PointerEvent) => {
+      cursor.style.transform = `translate3d(${event.clientX - 16}px,${event.clientY - 16}px,0) rotate(${event.clientX * .3}deg)`;
+      cursor.classList.toggle("is-hover", !!(event.target as HTMLElement)?.closest?.("a,button,summary"));
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => { window.removeEventListener("pointermove", move); cursor.remove(); document.body.classList.remove("sinopia-cursor-active"); };
+  }, []);
+  return null;
+}
+
 function PitchMark() {
   return <svg className="pitch-mark" viewBox="0 0 360 250" fill="none" aria-hidden="true">
     <rect x="18" y="18" width="324" height="214" rx="5" />

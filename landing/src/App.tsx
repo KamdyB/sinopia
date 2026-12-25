@@ -137,7 +137,31 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   useEffect(() => { if (!intro) return; try { sessionStorage.setItem("sinopia-pre", "1"); } catch { /* Preloader still runs this visit. */ } const timer = window.setTimeout(() => setIntro(false), 2400); return () => window.clearTimeout(timer); }, [intro]);
-  const playCue = () => { if (!soundOn) return; try { const Audio = window.AudioContext || (window as any).webkitAudioContext; if (!Audio) return; const ctx = new Audio(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(520, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(740, ctx.currentTime + .07); gain.gain.setValueAtTime(.025, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .12); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + .12); osc.onended = () => ctx.close(); } catch { /* Sound remains optional. */ } };
+  const playCue = (force = false) => {
+    if ((!soundOn && !force) || typeof window === "undefined") return;
+    try {
+      const Audio = window.AudioContext || (window as any).webkitAudioContext;
+      if (!Audio) return;
+      const ctx = new Audio();
+      const length = Math.floor(ctx.sampleRate * 0.16);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / length);
+      const source = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+      filter.type = "highpass";
+      filter.frequency.value = 1500;
+      gain.gain.setValueAtTime(0.025, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.16);
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      source.start();
+      source.onended = () => ctx.close();
+    } catch { /* Sound is optional and remains off if unavailable. */ }
+  };
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {
       const saved = window.localStorage.getItem("sinopia-theme");

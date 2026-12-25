@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import FieldBackground from "../../shared/FieldBackground";
 import { LiveDemo } from "./LiveDemo";
 import { LegalPage } from "./LegalPage";
 
@@ -40,31 +41,7 @@ function useScrollReveal() {
   }, []);
 }
 
-function FieldBackdrop() {
-  const strip = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const progress = Math.min(1, Math.max(0, window.scrollY / max));
-        const x = -(progress * (FIELD_IMAGES.length - 1) * 100 / FIELD_IMAGES.length);
-        strip.current?.style.setProperty("--scroll-x", x.toFixed(3) + "%");
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
-  }, []);
-  return <div className="field-backdrop" aria-label="Football field photo slideshow">
-    <div className="field-backdrop__strip" ref={strip} style={{ "--n": FIELD_IMAGES.length } as CSSProperties}>
-      {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className="field-backdrop__image" loading={index === 0 ? "eager" : "lazy"} />)}
-    </div>
-    <div className="field-backdrop__shade" />
-  </div>;
-}
+
 
 
 const SOURCES: { text: string; url: string | null }[] = [
@@ -214,7 +191,7 @@ export default function App() {
   return (
     <div className="landing">
       <div className={`sinopia-preloader${intro ? " is-active" : " is-gone"}`} aria-hidden={!intro}><div className="preloader-glass"><img src="/sinopia-lockup.svg" alt="Sinopia" /><p>Writing the season...</p></div><div className="preloader-tear" /></div>
-      <FieldBackdrop />
+      <FieldBackground mode="scroll" />
       <header className="nav nav--field">
         <a className="nav__wordmark" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--nav" src="/sinopia-lockup.svg" alt="" />Sinopia</a>
         <nav className="nav__actions" aria-label="Main navigation"><a className="nav__cta" href={SIGN_IN_URL}>Coach sign in</a><button type="button" className="btn theme-toggle theme-toggle--field" aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark mode" : "Light mode"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? "Dark mode" : "Light mode"}</button><button type="button" className="btn nav__utility" aria-pressed={soundOn} onClick={() => { if (soundOn) setSoundOn(false); else { setSoundOn(true); playCue(true); } }} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>{soundOn ? "Sound on" : "Sound off"}</button><button type="button" className="btn nav__utility" aria-expanded={menuOpen} aria-controls="sinopia-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button></nav><div id="sinopia-menu" className={`nav__menu${menuOpen ? " is-open" : ""}`} hidden={!menuOpen}><a onClick={() => {setMenuOpen(false);playCue();}} href="#purpose-title">Why it matters</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#how">How it works</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#demo-title">Notebook demo</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#impact-title">Who it helps</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#limits">Our limits</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#footer">Contact and legal</a><a onClick={() => {setMenuOpen(false);playCue();}} href={SIGN_IN_URL}>Coach sign in</a><a onClick={() => {setMenuOpen(false);playCue();}} href={SIGN_UP_URL}>Create account</a></div>

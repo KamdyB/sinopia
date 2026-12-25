@@ -780,3 +780,11 @@ h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!
 .field-backdrop__shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,24,16,.18),rgba(14,24,16,.06) 28%,rgba(14,24,16,.42));pointer-events:none}
 @media(max-width:600px){.field-backdrop__strip .field-backdrop__image{object-position:50% 36%}}
 @media(prefers-reduced-motion:reduce){.field-backdrop__strip{transition:none!important}}
+
+/* Notebook binding: punched holes and a fine wire ring on each story scrap. */
+.paper-note[data-scrap]{background-image:radial-gradient(circle at 12px 18px,rgba(100,103,96,.38) 0 3px,transparent 3.5px) 0 0/28px 28px,linear-gradient(90deg,transparent 8px,rgba(115,118,110,.3) 8px 10px,transparent 10px 20px),linear-gradient(90deg,transparent 45px,rgba(163,67,95,.22) 45px 46px,transparent 46px),repeating-linear-gradient(transparent 0 27px,rgba(36,59,46,.085) 27px 28px),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+.paper-note--02{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}.paper-note--04{clip-path:polygon(0 2%,7% 0,93% 1%,100% 0,99% 94%,93% 100%,6% 98%,0 100%)}
+.paper-note--06{clip-path:polygon(50% 100%,7% 66%,0 40%,5% 18%,22% 4%,40% 8%,50% 22%,60% 8%,78% 4%,95% 18%,100% 40%,93% 66%);text-align:center;max-width:760px;padding:clamp(2rem,7vw,4rem)!important;background-color:var(--paper)}
+.paper-note--06:before{top:1rem!important;left:50%!important;transform:translateX(-50%)}.paper-note--06:after{display:none}
+.paper-note--06 .btn{margin:.5rem auto}
+@media(max-width:600px){.paper-note--02{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}.paper-note--06{width:100%!important;clip-path:polygon(50% 100%,5% 66%,0 40%,5% 18%,22% 4%,40% 8%,50% 22%,60% 8%,78% 4%,95% 18%,100% 40%,95% 66%)}}

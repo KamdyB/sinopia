@@ -539,7 +539,7 @@ body { background:#243B2E; }
 @media(min-width:601px) and (max-width:1000px) { .hero--immersive .field-backdrop__image { object-position:50% 40%; } }
 .hero--immersive .field-backdrop__shade { background:linear-gradient(180deg,rgba(12,25,14,.12),rgba(12,25,14,.04) 36%,rgba(12,25,14,.48)); }
 .hero--immersive .field-backdrop__ball,.hero--immersive .field-backdrop__caption { display:none; }
-.hero__wordmark { position:relative; z-index:2; margin:0; max-width:100%; padding-inline:.12em; font-family:"Tagesschrift",Georgia,serif; font-size:clamp(4.25rem,18vw,15rem); line-height:.88; letter-spacing:-.065em; white-space:nowrap; color:#a3435f; text-shadow:0 2px 0 rgba(244,240,231,.55); transform:none; filter:none; }
+.hero__wordmark { position:relative; z-index:2; margin:0; max-width:100%; padding-inline:.12em; font-family:"Tagesschrift",Georgia,serif; font-size:clamp(4.25rem,18vw,15rem); line-height:.88; letter-spacing:-.065em; white-space:nowrap; color:#a3435f; text-shadow:none; transform:none; filter:none; }
 .hero__wordmark span { color:#a3435f; }
 .hero__descriptor { position:absolute; left:clamp(1.2rem,4vw,3rem); bottom:clamp(1.4rem,4vh,3rem); z-index:2; color:#F4F0E7; font:600 .75rem Manrope,system-ui,sans-serif; letter-spacing:.11em; text-transform:uppercase; }
 .hero__start { position:absolute; right:clamp(1rem,4vw,3rem); bottom:clamp(1.2rem,4vh,3rem); z-index:2; display:inline-flex; align-items:center; gap:.7rem; padding:.85rem 1.1rem; border-radius:999px; background:#a3435f; color:#F4F0E7; text-decoration:none; font:650 .9rem Manrope,system-ui,sans-serif; box-shadow:0 8px 24px rgba(0,0,0,.2); }

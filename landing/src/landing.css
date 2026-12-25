@@ -773,3 +773,10 @@ h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!
 .paper-note.is-visible>*{animation:sinopia-scrap-content .55s .45s both}@keyframes sinopia-scrap-content{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .sinopia-ball-cursor{position:fixed;top:0;left:0;width:32px;height:32px;z-index:10001;pointer-events:none;object-fit:contain;will-change:transform;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));transition:width .15s ease,height .15s ease,filter .15s ease}.sinopia-ball-cursor.is-hover{width:25px;height:25px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}.sinopia-cursor-active,.sinopia-cursor-active a,.sinopia-cursor-active button,.sinopia-cursor-active summary{cursor:none!important}
 @media(prefers-reduced-motion:reduce){.sinopia-ball-cursor{display:none!important}}
+
+/* The background is a true scroll-linked horizontal photo strip, not a blurry crossfade. */
+.field-backdrop__strip{position:absolute;inset:0 auto 0 0;width:calc(var(--n)*100%);height:100%;display:flex;transform:translateX(var(--scroll-x,0));transition:transform .18s linear;will-change:transform}
+.field-backdrop__strip .field-backdrop__image{position:relative!important;inset:auto!important;display:block;flex:0 0 calc(100%/var(--n));width:calc(100%/var(--n));height:100%;opacity:1!important;transform:none!important;transition:none!important;object-fit:cover;object-position:50% 60%;filter:none!important}
+.field-backdrop__shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,24,16,.18),rgba(14,24,16,.06) 28%,rgba(14,24,16,.42));pointer-events:none}
+@media(max-width:600px){.field-backdrop__strip .field-backdrop__image{object-position:50% 36%}}
+@media(prefers-reduced-motion:reduce){.field-backdrop__strip{transition:none!important}}

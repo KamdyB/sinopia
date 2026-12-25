@@ -43,8 +43,19 @@ function useScrollReveal() {
 function FieldBackdrop() {
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % FIELD_IMAGES.length), 5000);
-    return () => window.clearInterval(timer);
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / max));
+        setActive(Math.min(FIELD_IMAGES.length - 1, Math.floor(progress * FIELD_IMAGES.length)));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   return <div className="field-backdrop" aria-label="Football field photo slideshow">
     {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className={`field-backdrop__image${index === active ? " is-active" : ""}`} loading={index === 0 ? "eager" : "lazy"} />)}

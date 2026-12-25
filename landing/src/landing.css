@@ -751,7 +751,7 @@ h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!
 .field-backdrop__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,24,16,.18),rgba(14,24,16,.06) 28%,rgba(14,24,16,.42));pointer-events:none}
 .paper-note{position:relative;isolation:isolate;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 45px,rgba(163,67,95,.22) 45px 46px,transparent 46px),repeating-linear-gradient(transparent 0 27px,rgba(36,59,46,.085) 27px 28px);border:1px solid rgba(36,59,46,.18);box-shadow:0 14px 34px rgba(23,25,22,.12);clip-path:polygon(0 1%,2% 0,98% 0,100% 2%,99.5% 98%,97% 100%,3% 99.5%,0 97%);transform:rotate(var(--scrap-tilt,0deg));transition:transform .6s cubic-bezier(.2,.8,.2,1),clip-path .8s cubic-bezier(.2,.8,.2,1),box-shadow .6s ease}
 .paper-note:nth-of-type(odd){--scrap-tilt:-.35deg}.paper-note:nth-of-type(even){--scrap-tilt:.35deg}
-.paper-note.reveal-ready:not(.is-visible){clip-path:polygon(49% 47%,51% 47%,51% 50%,49% 50%);transform:rotate(7deg) scale(.82);opacity:.1}
+.paper-note.reveal-ready:not(.is-visible){clip-path:polygon(49% 47%,50% 46%,51% 47%,52% 49%,51% 51%,50% 52%,49% 51%,48% 49%);transform:rotate(7deg) scale(.82);opacity:.1}
 .paper-note.is-visible{clip-path:polygon(0 1%,2% 0,98% 0,100% 2%,99.5% 98%,97% 100%,3% 99.5%,0 97%);transform:rotate(var(--scrap-tilt,0deg)) scale(1);opacity:1;animation:sinopia-scrap-open 1.3s cubic-bezier(.15,.85,.25,1) both}
 
 .notebook-journey{position:relative}.journey-thread{pointer-events:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}.journey-thread__path{stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 7;stroke-linecap:round;opacity:.75}
@@ -788,3 +788,9 @@ h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!
 .paper-note--06:before{top:1rem!important;left:50%!important;transform:translateX(-50%)}.paper-note--06:after{display:none}
 .paper-note--06 .btn{margin:.5rem auto}
 @media(max-width:600px){.paper-note--02{clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}.paper-note--06{width:100%!important;clip-path:polygon(50% 100%,5% 66%,0 40%,5% 18%,22% 4%,40% 8%,50% 22%,60% 8%,78% 4%,95% 18%,100% 40%,95% 66%)}}
+
+/* Shape-specific open animations keep the crumpled and final polygons point-matched. */
+.paper-note--02.reveal-ready:not(.is-visible){clip-path:polygon(49% 47%,50% 46%,51% 47%,52% 49%,51% 51%,50% 52%,49% 51%,48% 49%)}.paper-note--02.is-visible{clip-path:polygon(8% 0,92% 0,100% 30%,100% 70%,92% 100%,8% 100%,0 70%,0 30%);animation:sinopia-hex-open 1.3s cubic-bezier(.15,.85,.25,1) both}
+@keyframes sinopia-hex-open{0%{clip-path:polygon(49% 47%,50% 46%,51% 47%,52% 49%,51% 51%,50% 52%,49% 51%,48% 49%);opacity:.15;filter:blur(3px)}55%{clip-path:polygon(8% 0,92% 0,100% 30%,100% 70%,92% 100%,8% 100%,0 70%,0 30%);filter:blur(0)}100%{clip-path:polygon(8% 0,92% 0,100% 30%,100% 70%,92% 100%,8% 100%,0 70%,0 30%);opacity:1}}
+.paper-note--06.reveal-ready:not(.is-visible){clip-path:polygon(50% 49%,51% 48%,52% 49%,53% 50%,52% 51%,51% 52%,50% 52%,49% 52%,48% 51%,47% 50%,48% 49%,49% 48%)}.paper-note--06.is-visible{clip-path:polygon(50% 100%,7% 66%,0 40%,5% 18%,22% 4%,40% 8%,50% 22%,60% 8%,78% 4%,95% 18%,100% 40%,93% 66%);animation:sinopia-heart-open 1.3s cubic-bezier(.15,.85,.25,1) both}
+@keyframes sinopia-heart-open{0%{clip-path:polygon(50% 49%,51% 48%,52% 49%,53% 50%,52% 51%,51% 52%,50% 52%,49% 52%,48% 51%,47% 50%,48% 49%,49% 48%);opacity:.15;filter:blur(3px)}55%{clip-path:polygon(50% 100%,7% 66%,0 40%,5% 18%,22% 4%,40% 8%,50% 22%,60% 8%,78% 4%,95% 18%,100% 40%,93% 66%);filter:blur(0)}100%{clip-path:polygon(50% 100%,7% 66%,0 40%,5% 18%,22% 4%,40% 8%,50% 22%,60% 8%,78% 4%,95% 18%,100% 40%,93% 66%);opacity:1}}

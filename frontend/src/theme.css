@@ -14,18 +14,18 @@
   --surface: #fbf8f1;
   --surface-alt: #e9e4d8;
   --ink: #171916;
-  --ink-strong: #AD0000;
+  --ink-strong: #a3435f;
   --muted: #5e625a;
   --line: rgba(23, 25, 22, 0.16);
   --line-strong: rgba(23, 25, 22, 0.32);
-  --primary: #AD0000;
+  --primary: #a3435f;
   --primary-ink: #F4F0E7;
   --accent: #243B2E;
   --accent-ink: #F4F0E7;
   --accent-soft: #e9e4d8;
-  --team-accent: #AD0000;
+  --team-accent: #a3435f;
   --team-soft: #e9e4d8;
-  --focus: #AD0000;
+  --focus: #a3435f;
   --stable: #1FA06B;
   --watch: #D98200;
   --elevated: #C8102E;
@@ -43,18 +43,18 @@
   --surface: #20241e;
   --surface-alt: #272c24;
   --ink: #F4F0E7;
-  --ink-strong: #ff7a6c;
+  --ink-strong: #d9708f;
   --muted: #b8b8aa;
   --line: rgba(244, 240, 231, 0.18);
   --line-strong: rgba(244, 240, 231, 0.32);
-  --primary: #ff7a6c;
+  --primary: #d9708f;
   --primary-ink: #151813;
-  --accent: #ff7a6c;
+  --accent: #d9708f;
   --accent-ink: #151813;
   --accent-soft: #272c24;
-  --team-accent: #ff7a6c;
+  --team-accent: #d9708f;
   --team-soft: #272c24;
-  --focus: #ff7a6c;
+  --focus: #d9708f;
   --stable: #1FA06B;
   --watch: #D98200;
   --elevated: #C8102E;
@@ -1470,7 +1470,7 @@ a { color:var(--red); text-underline-offset:.18em; }
 :root{--font-body:"Tagesschrift",serif;--font-display:"Tagesschrift",serif;--font-mono:"Tagesschrift",serif}
 :root[data-theme="light"][data-team="girls"]{--team-accent:#D84B91;--team-soft:#F9E1EF;--focus:#D84B91}:root[data-theme="light"][data-team="boys"]{--team-accent:#397ED4;--team-soft:#DFEBFA;--focus:#397ED4}:root[data-theme="light"][data-team="mixed"]{--team-accent:#B78A18;--team-soft:#F5EAC8;--focus:#B78A18}
 :root[data-theme="dark"][data-team="girls"]{--team-accent:#F08AC1;--team-soft:#43283A;--focus:#F08AC1}:root[data-theme="dark"][data-team="boys"]{--team-accent:#8BB9F0;--team-soft:#25384D;--focus:#8BB9F0}:root[data-theme="dark"][data-team="mixed"]{--team-accent:#E2C06A;--team-soft:#40371F;--focus:#E2C06A}
-body,button,input,select,textarea{font-family:"Tagesschrift",serif!important}
+body,button,input,select,textarea{font-family:"Manrope",system-ui,sans-serif!important}h1,h2,h3,.display-title,.section-title,.dashboard-heading .display-title{font-family:"Tagesschrift",Georgia,serif!important}
 .app-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.65rem var(--page-padding);background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .sinopia-mark__word{font:1.5rem/1 "Tagesschrift",serif;margin:0 0 .3rem .7rem;color:var(--ink)}.theme-control{position:static;width:auto;height:36px;border-radius:999px;padding:0 .9rem;font:1rem "Tagesschrift",serif;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
 .dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin:clamp(1.5rem,4vw,3rem) 0 2rem;padding:0 0 1.4rem;border-bottom:1px solid var(--line)}.dashboard-heading__copy{min-width:0}.dashboard-kicker,.panel-eyebrow{display:flex;gap:.7rem;margin:0 0 .65rem;color:var(--team-accent);font-size:.78rem;letter-spacing:.08em}.dashboard-heading .display-title{max-width:none;font-size:clamp(2.3rem,6vw,4.4rem);line-height:.98;color:var(--ink)}.dashboard-heading__subtitle{display:block;margin-top:.6rem;font-size:clamp(1.1rem,2.5vw,1.55rem);color:var(--team-accent)}.dashboard-intro{margin:.9rem 0 0;color:var(--muted)}.dashboard-heading__actions{display:flex;align-items:center;gap:.65rem}.data-menu{position:relative}.data-menu summary{list-style:none;cursor:pointer;border:1px solid var(--team-accent);border-radius:999px;padding:.65rem 1rem;background:var(--team-soft);color:var(--ink)}.data-menu__panel{position:absolute;right:0;top:calc(100% + .65rem);z-index:30;width:min(280px,85vw);padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.14);display:grid;gap:.55rem}.data-menu__panel p{margin:0;overflow-wrap:anywhere}.data-menu__panel p strong,.data-menu__panel p span{display:block}.data-menu__panel p span{color:var(--muted);font-size:.8rem}.data-menu__panel a{padding:.55rem .7rem;text-decoration:none;border:1px solid var(--line);border-radius:10px}
@@ -1479,3 +1479,27 @@ body,button,input,select,textarea{font-family:"Tagesschrift",serif!important}
 .coach-profile{position:relative;margin:0 0 1.1rem auto;max-width:380px}.coach-profile summary{display:flex;align-items:center;gap:.65rem;cursor:pointer;list-style:none;padding:.55rem .75rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}.coach-profile summary::-webkit-details-marker{display:none}.coach-profile__avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--team-soft);color:var(--team-accent);border:1px solid var(--team-accent)}.coach-profile__identity strong,.coach-profile__identity small{display:block}.coach-profile__identity small{color:var(--muted);font-size:.78rem}.coach-profile__body{display:grid;gap:.55rem;margin-top:.5rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.coach-profile__body p{margin:0;overflow-wrap:anywhere;color:var(--muted)}
 .auth-wordmark{display:flex!important;align-items:flex-end;gap:.55rem;width:auto!important;height:auto!important;color:var(--ink)!important}.auth-wordmark__s{font:4rem/.8 "Tagesschrift",serif;letter-spacing:-.08em}.auth-wordmark__ball{width:19px;height:19px;margin:0 0 -.03rem -.35rem}.auth-wordmark__name{font:2.15rem/1 "Tagesschrift",serif;color:var(--ink)}.auth-route-shell .auth-panel{background:color-mix(in srgb,var(--surface) 91%,transparent);color:var(--ink);border:1px solid var(--line);border-top:2px solid var(--team-accent);backdrop-filter:blur(14px);box-shadow:0 22px 65px rgba(0,0,0,.12)}.auth-route-shell .auth-panel h1,.auth-route-shell .auth-panel h2,.auth-route-shell .auth-wordmark,.auth-route-shell .auth-panel .eyebrow,.auth-route-shell .auth-panel a:not(.auth-wordmark){color:var(--ink)}.auth-route-shell .auth-panel .eyebrow{color:var(--team-accent)}.auth-route-shell .auth-panel .record-btn{background:var(--team-accent);border-color:var(--team-accent);color:#fff}.auth-route-shell .auth-panel input:not([type=checkbox]):not([type=radio]){background:var(--canvas);color:var(--ink);border-color:var(--line)}.auth-route-shell .auth-panel .copy-link{background:var(--surface);color:var(--ink);border-color:var(--line)}
 @media(max-width:650px){.dashboard-heading{align-items:flex-start;flex-direction:column}.dashboard-heading__actions{width:100%;justify-content:flex-end}.history-summary{grid-template-columns:1fr}}
+
+/* Sinopia notebook system: paper rules, red margin, spiral binding, grain, and purposeful transitions. */
+:root{--paper:#F4F0E7;--ink:#171916;--red:#a3435f;--forest:#243B2E;--moss:#687A58;--font-body:"Manrope",system-ui,sans-serif;--font-display:"Tagesschrift",Georgia,serif}
+:root[data-theme="dark"]{--paper:#151813;--ink:#F4F0E7;--red:#d9708f;--forest:#243B2E}
+@font-face{font-family:"Tagesschrift";src:url("/fonts/tagesschrift.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Manrope";src:url("/fonts/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
+body{font-family:var(--font-body)!important;background:var(--canvas);color:var(--ink);min-height:100svh}
+/* Notebook surface shared by dashboard, forms, check-in and legal pages. */
+.page,.dashboard,.checkin-page,.legal-page{position:relative;background-color:var(--canvas);background-image:linear-gradient(90deg,transparent 39px,rgba(163,67,95,.19) 39px 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,rgba(36,59,46,.065) 31px 32px);min-height:100svh}
+.page:before,.dashboard:before,.checkin-page:before,.legal-page:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.page>* ,.dashboard>* ,.checkin-page>* ,.legal-page>*{position:relative;z-index:1}
+.panel,.auth-panel,.history-chart,.data-menu__panel{background:var(--surface);border-radius:3px 16px 4px 14px;box-shadow:0 8px 24px rgba(23,25,22,.055);border-color:var(--line)}
+.app-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:color-mix(in srgb,var(--canvas) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+:root[data-theme="light"]{--team-accent:#171916;--team-soft:#E5E1D7;--focus:#171916}:root[data-theme="dark"]{--team-accent:#F4F0E7;--team-soft:#343630;--focus:#F4F0E7}
+:root[data-team="girls"],:root[data-team="boys"],:root[data-team="mixed"]{--team-accent:var(--red);--team-soft:color-mix(in srgb,var(--red) 12%,var(--canvas));--focus:var(--red)}
+:root[data-theme="dark"]{--team-accent:var(--red);--team-soft:color-mix(in srgb,var(--red) 16%,var(--canvas));--focus:var(--red)}
+:focus-visible{outline:2px solid var(--red)!important;outline-offset:3px}
+[data-motion]{transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),clip-path .75s cubic-bezier(.2,.8,.2,1)}
+[data-motion]:not([data-motion="visible"]){opacity:0;transform:translateY(16px)}
+[data-motion="visible"]{opacity:1;transform:translateY(0)}
+button,a,.panel,.metric-block,.athlete-row{transition:color .18s ease,background-color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+button:hover:not(:disabled),a:hover{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-motion],button,a,.panel,.metric-block,.athlete-row{transition:none!important;animation:none!important}[data-motion]:not([data-motion="visible"]){opacity:1;transform:none}}

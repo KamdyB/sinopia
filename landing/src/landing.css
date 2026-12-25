@@ -724,3 +724,16 @@ body { transition:background-color .45s ease,color .45s ease; }
 body,button,input,select,textarea,label,.nav__cta,.btn,.eyebrow,.hero-sub,.hero__descriptor,.hero__scroll,.paper-note p,.workflow-card p,.footer__top,.footer__bottom{font-family:"Tagesschrift",serif!important}
 h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!important;font-weight:400!important;letter-spacing:0!important}
 .nav__wordmark{display:inline-flex;align-items:center;gap:.35rem}.nav__wordmark:before{content:"S";font:2.35rem/.8 "Tagesschrift",serif;display:inline-block;color:var(--ink)}.nav__wordmark:after{content:"";width:12px;height:12px;background:url('/media/hex-ball.svg') center/contain no-repeat;filter:brightness(0);margin-left:-.55rem;margin-bottom:-.4rem}:root[data-theme="dark"] .nav__wordmark:after{filter:brightness(0) invert(1)}
+
+
+/* Canonical identity: use the shared Sinopia S-and-ball vector mark in every brand placement. */
+.sinopia-logo { display:block; object-fit:contain; }
+.sinopia-logo--nav { width:2.05rem; height:2.05rem; flex:0 0 auto; }
+.nav__wordmark { display:inline-flex; align-items:center; gap:.48rem; }
+.sinopia-logo--hero { width:clamp(5.8rem,18vw,13rem); height:clamp(5.8rem,18vw,13rem); }
+.hero__wordmark { display:flex; align-items:center; justify-content:center; }
+.sinopia-logo--footer { width:2.35rem; height:2.35rem; }
+.footer .brand { display:inline-flex; align-items:center; gap:.55rem; }
+.nav__wordmark:before,.nav__wordmark:after { content:none!important; display:none!important; }
+.hero__ball-anchor { display:none!important; }
+@media(max-width:600px) { .sinopia-logo--hero { width:clamp(5rem,24vw,7.5rem); height:clamp(5rem,24vw,7.5rem); } }

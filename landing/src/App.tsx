@@ -147,7 +147,7 @@ export default function App() {
     <div className="landing">
       <FieldBackdrop />
       <header className="nav nav--field">
-        <a className="nav__wordmark" href="#">Sinopia</a>
+        <a className="nav__wordmark" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--nav" src="/sinopia-lockup.svg" alt="" />Sinopia</a>
         <nav className="nav__actions" aria-label="Main navigation">
           <a className="nav__cta" href={SIGN_IN_URL}>Coach sign in</a><button type="button" className="btn theme-toggle theme-toggle--field" aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark mode" : "Light mode"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? "Dark mode" : "Light mode"}</button>
         </nav>
@@ -155,7 +155,7 @@ export default function App() {
 
       <main>
         <section className="hero hero--immersive">
-          <div className="hero__wordmark" aria-label="Sinopia"><span className="hero__ball-anchor"><img src="/media/hex-ball.svg" alt="" /></span>sinopia<span>.</span></div>
+          <div className="hero__wordmark" aria-label="Sinopia"><img className="sinopia-logo sinopia-logo--hero" src="/sinopia-lockup.svg" alt="" /></div>
           <div className="hero__descriptor">intelligence for coaches</div>
           <a className="hero__start" href={SIGN_UP_URL}>Open your team notebook</a>
           <a className="hero__scroll" href="#how" aria-label="Scroll to explore"><span>SCROLL TO EXPLORE</span><i /></a>
@@ -199,7 +199,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="footer__top"><a className="brand" href="#">Sinopia</a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
+        <div className="footer__top"><a className="brand" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--footer" src="/sinopia-lockup.svg" alt="" />Sinopia</a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
         <details className="sources-box"><summary>Research and references</summary><ol className="sources">{SOURCES.map((s, i) => <li key={i}>{s.text}{" "}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Read source</a>}</li>)}</ol></details>
         <nav className="nav__links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a></nav>
         <div className="footer__bottom"><span>© 2026 Sinopia</span>{CONTACT_EMAIL && <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>}<span>Built for the long game.</span></div>

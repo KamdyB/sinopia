@@ -731,7 +731,7 @@ h1,h2,h3,.hero__wordmark,.brand,.nav__wordmark{font-family:"Tagesschrift",serif!
 .sinopia-logo--nav { width:2.05rem; height:2.05rem; flex:0 0 auto; }
 .nav__wordmark { display:inline-flex; align-items:center; gap:.48rem; }
 .sinopia-logo--hero { width:clamp(5.8rem,18vw,13rem); height:clamp(5.8rem,18vw,13rem); }
-.hero__wordmark { display:flex; align-items:center; justify-content:center; }
+.hero__wordmark { display:flex; align-items:center; justify-content:center; margin:0; color:transparent; text-shadow:none; filter:none; transform:none; }
 .sinopia-logo--footer { width:2.35rem; height:2.35rem; }
 .footer .brand { display:inline-flex; align-items:center; gap:.55rem; }
 .nav__wordmark:before,.nav__wordmark:after { content:none!important; display:none!important; }

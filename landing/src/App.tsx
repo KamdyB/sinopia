@@ -78,14 +78,27 @@ const SOURCES: { text: string; url: string | null }[] = [
 ];
 
 function SiloBall() {
-  const [progress, setProgress] = useState(0);
+  const ball = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    const path = document.querySelector<SVGPathElement>(".journey-thread__path");
+    if (!path) return;
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = String(length);
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        setProgress(Math.min(1, Math.max(0, window.scrollY / max)));
+        const progress = Math.min(1, Math.max(0, window.scrollY / max));
+        path.style.strokeDashoffset = String(length * (1 - progress));
+        const point = path.getPointAtLength(length * progress);
+        const matrix = path.getScreenCTM();
+        if (matrix && ball.current) {
+          const screen = new DOMPoint(point.x, point.y).matrixTransform(matrix);
+          ball.current.style.left = screen.x + "px";
+          ball.current.style.top = screen.y + "px";
+          ball.current.style.transform = "translate(-50%,-50%)";
+        }
       });
     };
     update();
@@ -93,12 +106,7 @@ function SiloBall() {
     window.addEventListener("resize", update);
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
-  return <>
-    <svg className="silo-trail" viewBox="0 0 56 720" preserveAspectRatio="none" aria-hidden="true">
-      <path className="silo-trail__base" d="M28 0 C2 72 54 116 28 180 S2 288 28 360 S54 468 28 540 S2 648 28 720" />
-      <path className="silo-trail__progress" pathLength="1000" strokeDasharray="1000" strokeDashoffset={1000 * (1 - progress)} d="M28 0 C2 72 54 116 28 180 S2 288 28 360 S54 468 28 540 S2 648 28 720" />
-    </svg>
-    <button type="button" className="silo-ball" style={{ top: `calc(16vh + ${progress * 68}vh)` }} aria-label="Silo, Sinopia’s football companion. Back to top" title="I’m Silo. Tap to head back up." onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
+  return <button ref={ball} type="button" className="silo-ball" aria-label="Silo, Sinopia’s football companion. Back to top" title="I’m Silo. Tap to head back up." onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <defs><radialGradient id="silo-shell" cx="28%" cy="20%" r="80%"><stop offset="0" stopColor="#fffdf5"/><stop offset=".46" stopColor="#f2e6d4"/><stop offset=".8" stopColor="#d4bca4"/><stop offset="1" stopColor="#9e8069"/></radialGradient></defs>
       <circle cx="50" cy="50" r="45" fill="url(#silo-shell)" stroke="#fff5e7" strokeWidth="2"/>
@@ -106,19 +114,7 @@ function SiloBall() {
       <ellipse cx="43" cy="48" rx="3.4" ry="5" fill="#30231d"/><ellipse cx="57" cy="48" rx="3.4" ry="5" fill="#30231d"/><path d="M43 63q7 7 14 0" fill="none" stroke="#9a6048" strokeWidth="2.5" strokeLinecap="round"/>
       <path d="M20 24A39 39 0 0 1 56 12" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".8"/>
     </svg><span className="silo-ball__name">Silo</span>
-    </button>
-  </>;
-}
-
-function BallCursor() {
-  useEffect(() => {
-    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cursor = document.createElement("img"); cursor.src = "/media/hex-ball.svg"; cursor.alt = ""; cursor.setAttribute("aria-hidden", "true"); cursor.className = "sinopia-ball-cursor"; document.body.appendChild(cursor); document.body.classList.add("sinopia-cursor-active");
-    const move = (event: PointerEvent) => { cursor.style.transform = `translate3d(${event.clientX - 16}px,${event.clientY - 16}px,0) rotate(${event.clientX * .3}deg)`; cursor.classList.toggle("is-hover", !!(event.target as HTMLElement)?.closest?.("a,button,summary")); };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => { window.removeEventListener("pointermove", move); cursor.remove(); document.body.classList.remove("sinopia-cursor-active"); };
-  }, []);
-  return null;
+  </button>;
 }
 
 function PitchMark() {

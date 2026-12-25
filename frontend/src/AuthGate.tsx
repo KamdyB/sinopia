@@ -1,7 +1,7 @@
 import { InstallButton } from "./InstallButton";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { TurnstileWidget } from "./TurnstileWidget";
-import FieldBackground from "../../shared/FieldBackground";
+import FieldBackground from "./FieldBackground";
 import {
   acceptCoachPolicies,
   CoachSession,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LiveDemo } from "./LiveDemo";
 import { LegalPage } from "./LegalPage";
 
@@ -41,7 +41,7 @@ function useScrollReveal() {
 }
 
 function FieldBackdrop() {
-  const [active, setActive] = useState(0);
+  const strip = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -49,7 +49,8 @@ function FieldBackdrop() {
       frame = requestAnimationFrame(() => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, window.scrollY / max));
-        setActive(Math.min(FIELD_IMAGES.length - 1, Math.floor(progress * FIELD_IMAGES.length)));
+        const x = -(progress * (FIELD_IMAGES.length - 1) * 100 / FIELD_IMAGES.length);
+        strip.current?.style.setProperty("--scroll-x", x.toFixed(3) + "%");
       });
     };
     update();
@@ -58,12 +59,12 @@ function FieldBackdrop() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   return <div className="field-backdrop" aria-label="Football field photo slideshow">
-    {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className={`field-backdrop__image${index === active ? " is-active" : ""}`} loading={index === 0 ? "eager" : "lazy"} />)}
+    <div className="field-backdrop__strip" ref={strip} style={{ "--n": FIELD_IMAGES.length } as React.CSSProperties}>
+      {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className="field-backdrop__image" loading={index === 0 ? "eager" : "lazy"} />)}
+    </div>
     <div className="field-backdrop__shade" />
-
   </div>;
 }
-
 
 
 const SOURCES: { text: string; url: string | null }[] = [

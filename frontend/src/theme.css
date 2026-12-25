@@ -1524,3 +1524,12 @@ button:hover:not(:disabled),a:hover{transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){.auth-kit-preloader{display:none!important}.auth-field-slideshow img{transform:none!important;animation:none!important;transition:none!important}.auth-route-shell .auth-panel{animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important}}
 
 .sinopia-mark--lockup{display:inline-flex!important;align-items:center;width:clamp(115px,28vw,165px);min-height:38px;text-decoration:none}.sinopia-mark--lockup img{display:block!important;width:100%;height:auto;max-height:52px;object-fit:contain;object-position:left center}.sinopia-mark--lockup span{display:none!important}
+
+/* Shared Background.tsx field strip: sharp fixed photos, scroll-linked on landing and timed on auth. */
+.sinopia-field-background{position:fixed;inset:0;width:100vw;height:100svh;z-index:-5;overflow:hidden;pointer-events:none;background:#243B2E;filter:none!important;backdrop-filter:none!important}
+.sinopia-field-background__strip{position:absolute;inset:0 auto 0 0;width:calc(var(--n)*100%);height:100%;display:flex;transform:translateX(var(--scroll-x,0));transition:transform .18s linear;will-change:transform}
+.sinopia-field-background__strip img{position:relative;inset:auto;display:block;flex:0 0 calc(100%/var(--n));width:calc(100%/var(--n));height:100%;object-fit:cover;object-position:50% 60%;filter:none!important;transform:none!important;transition:none!important}
+.sinopia-field-background__strip img:nth-child(1){object-position:50% 62%}.sinopia-field-background__strip img:nth-child(2){object-position:55% 60%}.sinopia-field-background__strip img:nth-child(3){object-position:45% 66%}.sinopia-field-background__strip img:nth-child(4){object-position:50% 60%}.sinopia-field-background__strip img:nth-child(5){object-position:50% 60%}
+.sinopia-field-background__shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(14,24,16,.18),rgba(14,24,16,.06) 28%,rgba(14,24,16,.42));pointer-events:none}
+@media(max-width:600px){.sinopia-field-background__strip img{object-position:50% 36%}}
+@media(prefers-reduced-motion:reduce){.sinopia-field-background__strip{transition:none!important}}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { LiveDemo } from "./LiveDemo";
 import { LegalPage } from "./LegalPage";
 
@@ -59,7 +59,7 @@ function FieldBackdrop() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
   return <div className="field-backdrop" aria-label="Football field photo slideshow">
-    <div className="field-backdrop__strip" ref={strip} style={{ "--n": FIELD_IMAGES.length } as React.CSSProperties}>
+    <div className="field-backdrop__strip" ref={strip} style={{ "--n": FIELD_IMAGES.length } as CSSProperties}>
       {FIELD_IMAGES.map((src, index) => <img key={src} src={src} alt="" aria-hidden="true" className="field-backdrop__image" loading={index === 0 ? "eager" : "lazy"} />)}
     </div>
     <div className="field-backdrop__shade" />

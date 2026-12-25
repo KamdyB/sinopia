@@ -30,6 +30,8 @@ declare global {
 const GOOGLE_SCRIPT_ID = "sinopia-google-identity";
 
 export function AuthGate({ children }: { children: ReactNode }) {
+  const [showPreloader, setShowPreloader] = useState(() => { try { return sessionStorage.getItem("sinopia-pre") !== "1" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; } });
+  useEffect(() => { if (!showPreloader) return; try { sessionStorage.setItem("sinopia-pre", "1"); } catch { /* Keep this visit usable without storage. */ } const timer = window.setTimeout(() => setShowPreloader(false), 2400); return () => window.clearTimeout(timer); }, [showPreloader]);
   const buttonRef = useRef<HTMLDivElement>(null);
   const [coach, setCoach] = useState<CoachSession | null>(null);
   const [loading, setLoading] = useState(true);
@@ -285,7 +287,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (!coach) {
     return (
-      <div className="auth-route-shell"><div className="auth-kit-preloader" aria-hidden="true"><div className="auth-kit-preloader__sheet"><img src="/sinopia-lockup.svg" alt="" /><span>Writing the season...</span></div><div className="auth-kit-preloader__tear" /></div>
+      <div className="auth-route-shell">{showPreloader && <div className="auth-kit-preloader" aria-hidden="true"><div className="auth-kit-preloader__sheet"><img src="/sinopia-lockup.svg" alt="" /><span>Writing the season...</span></div><div className="auth-kit-preloader__tear" /></div>}
         <div className="auth-field-slideshow" aria-hidden="true"><img src="/media/field-1.webp" alt="" /><img src="/media/field-2.webp" alt="" /><img src="/media/field-3.webp" alt="" /><img src="/media/field-4.webp" alt="" /><img src="/media/field-5.webp" alt="" /><span className="auth-field-shade" /></div>
       <div className="auth-opening-ball" aria-hidden="true"><img src="/media/hex-ball.svg" alt="" /></div>
       <div className="page"><div className="panel auth-panel">

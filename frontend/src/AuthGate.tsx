@@ -1,6 +1,7 @@
 import { InstallButton } from "./InstallButton";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { TurnstileWidget } from "./TurnstileWidget";
+import FieldBackground from "../../shared/FieldBackground";
 import {
   acceptCoachPolicies,
   CoachSession,
@@ -288,7 +289,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (!coach) {
     return (
       <div className="auth-route-shell">{showPreloader && <div className="auth-kit-preloader" aria-hidden="true"><div className="auth-kit-preloader__sheet"><img src="/sinopia-lockup.svg" alt="" /><span>Writing the season...</span></div><div className="auth-kit-preloader__tear" /></div>}
-        <div className="auth-field-slideshow" aria-hidden="true"><img src="/media/field-1.webp" alt="" /><img src="/media/field-2.webp" alt="" /><img src="/media/field-3.webp" alt="" /><img src="/media/field-4.webp" alt="" /><img src="/media/field-5.webp" alt="" /><span className="auth-field-shade" /></div>
+        <FieldBackground mode="auto" />
       <div className="auth-opening-ball" aria-hidden="true"><img src="/media/hex-ball.svg" alt="" /></div>
       <div className="page"><div className="panel auth-panel">
         <a className="auth-wordmark" href={import.meta.env.VITE_LEGAL_BASE_URL || "/"} aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>

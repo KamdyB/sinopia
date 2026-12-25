@@ -155,7 +155,7 @@ export default function App() {
     <div className="page">
       <div className="dashboard-heading">
         <div className="dashboard-heading__copy">
-          <p className="dashboard-kicker">SEASON WORKSPACE <span>{TODAY}</span></p>
+          <p className="dashboard-kicker">FOOTBALL RECORD · SEASON WORKSPACE <span>{TODAY}</span></p>
           <h1 className="display-title">{coach?.team_name || "Your team"}<span className="dashboard-heading__subtitle">{TEAM_TITLES[teamType]}</span></h1>
           <p className="dashboard-intro">A season, seen clearly. Keep the record moving.</p>
         </div>

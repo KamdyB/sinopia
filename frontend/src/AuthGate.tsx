@@ -285,11 +285,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (!coach) {
     return (
-      <div className="auth-route-shell">
+      <div className="auth-route-shell"><div className="auth-kit-preloader" aria-hidden="true"><div className="auth-kit-preloader__sheet"><img src="/sinopia-lockup.svg" alt="" /><span>Writing the season...</span></div><div className="auth-kit-preloader__tear" /></div>
         <div className="auth-field-slideshow" aria-hidden="true"><img src="/media/field-1.webp" alt="" /><img src="/media/field-2.webp" alt="" /><img src="/media/field-3.webp" alt="" /><img src="/media/field-4.webp" alt="" /><img src="/media/field-5.webp" alt="" /><span className="auth-field-shade" /></div>
       <div className="auth-opening-ball" aria-hidden="true"><img src="/media/hex-ball.svg" alt="" /></div>
       <div className="page"><div className="panel auth-panel">
-        <a className="auth-wordmark" href={import.meta.env.VITE_LEGAL_BASE_URL || "/"} aria-label="Sinopia home"><span className="auth-wordmark__s">S</span><img className="auth-wordmark__ball" src="/media/hex-ball.svg" alt="" /><span className="auth-wordmark__name">Sinopia</span></a>
+        <a className="auth-wordmark" href={import.meta.env.VITE_LEGAL_BASE_URL || "/"} aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
         <p className="auth-caption">A clearer picture, one session at a time.</p>
         <p className="eyebrow">COACH SPACE</p>
         <InstallButton />

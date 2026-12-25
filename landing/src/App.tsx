@@ -110,6 +110,11 @@ function PitchMark() {
 }
 
 export default function App() {
+  const [intro, setIntro] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+  useEffect(() => { const timer = window.setTimeout(() => setIntro(false), 1900); return () => window.clearTimeout(timer); }, []);
+  const playCue = () => { if (!soundOn) return; try { const Audio = window.AudioContext || (window as any).webkitAudioContext; if (!Audio) return; const ctx = new Audio(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(520, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(740, ctx.currentTime + .07); gain.gain.setValueAtTime(.025, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .12); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + .12); osc.onended = () => ctx.close(); } catch { /* Sound remains optional. */ } };
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {
       const saved = window.localStorage.getItem("sinopia-theme");
@@ -145,12 +150,11 @@ export default function App() {
 
   return (
     <div className="landing">
+      <div className={`sinopia-preloader${intro ? " is-active" : " is-gone"}`} aria-hidden={!intro}><div className="preloader-glass"><img src="/sinopia-lockup.svg" alt="Sinopia" /><p>Writing the season...</p></div><div className="preloader-tear" /></div>
       <FieldBackdrop />
       <header className="nav nav--field">
         <a className="nav__wordmark" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--nav" src="/sinopia-lockup.svg" alt="" />Sinopia</a>
-        <nav className="nav__actions" aria-label="Main navigation">
-          <a className="nav__cta" href={SIGN_IN_URL}>Coach sign in</a><button type="button" className="btn theme-toggle theme-toggle--field" aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark mode" : "Light mode"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? "Dark mode" : "Light mode"}</button>
-        </nav>
+        <nav className="nav__actions" aria-label="Main navigation"><a className="nav__cta" href={SIGN_IN_URL}>Coach sign in</a><button type="button" className="btn theme-toggle theme-toggle--field" aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark mode" : "Light mode"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme === "light" ? "Dark mode" : "Light mode"}</button><button type="button" className="btn nav__utility" aria-pressed={soundOn} onClick={() => { setSoundOn(!soundOn); playCue(); }} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>{soundOn ? "Sound on" : "Sound off"}</button><button type="button" className="btn nav__utility" aria-expanded={menuOpen} aria-controls="sinopia-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"}</button></nav><div id="sinopia-menu" className={`nav__menu${menuOpen ? " is-open" : ""}`} hidden={!menuOpen}><a onClick={() => {setMenuOpen(false);playCue();}} href="#how">How it works</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#demo-title">Notebook demo</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#limits">Our limits</a><a onClick={() => {setMenuOpen(false);playCue();}} href="#footer">Contact and legal</a></div>
       </header>
 
       <main>
@@ -198,7 +202,7 @@ export default function App() {
           </div>
       </main>
 
-      <footer className="footer">
+      <footer className="footer" id="footer">
         <div className="footer__top"><a className="brand" href="/" aria-label="Sinopia home"><img className="sinopia-logo sinopia-logo--footer" src="/sinopia-lockup.svg" alt="" />Sinopia</a><div><p>Better records. More informed coaching.</p><a className="btn btn--primary" href={SIGN_UP_URL}>Create a coach account</a></div></div>
         <details className="sources-box"><summary>Research and references</summary><ol className="sources">{SOURCES.map((s, i) => <li key={i}>{s.text}{" "}{s.url && <a href={s.url} target="_blank" rel="noreferrer">Read source</a>}</li>)}</ol></details>
         <nav className="nav__links" aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/delete-account">Delete account</a></nav>

@@ -121,10 +121,10 @@ function PitchMark() {
 }
 
 export default function App() {
-  const [intro, setIntro] = useState(true);
+  const [intro, setIntro] = useState(() => { try { return sessionStorage.getItem("sinopia-pre") !== "1" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; } });
   const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  useEffect(() => { const timer = window.setTimeout(() => setIntro(false), 1900); return () => window.clearTimeout(timer); }, []);
+  useEffect(() => { if (!intro) return; try { sessionStorage.setItem("sinopia-pre", "1"); } catch { /* Preloader still runs this visit. */ } const timer = window.setTimeout(() => setIntro(false), 2400); return () => window.clearTimeout(timer); }, [intro]);
   const playCue = () => { if (!soundOn) return; try { const Audio = window.AudioContext || (window as any).webkitAudioContext; if (!Audio) return; const ctx = new Audio(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(520, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(740, ctx.currentTime + .07); gain.gain.setValueAtTime(.025, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .12); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + .12); osc.onended = () => ctx.close(); } catch { /* Sound remains optional. */ } };
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {

@@ -1533,3 +1533,7 @@ button:hover:not(:disabled),a:hover{transform:translateY(-1px)}
 .sinopia-field-background__shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(14,24,16,.18),rgba(14,24,16,.06) 28%,rgba(14,24,16,.42));pointer-events:none}
 @media(max-width:600px){.sinopia-field-background__strip img{object-position:50% 36%}}
 @media(prefers-reduced-motion:reduce){.sinopia-field-background__strip{transition:none!important}}
+
+/* Background layer sits above the base canvas and below the actual page content. */
+.sinopia-field-background{z-index:0!important}
+.auth-route-shell{position:relative;z-index:1;min-height:100svh;background:transparent!important}.auth-route-shell .page{background:transparent!important;background-image:none!important}.auth-route-shell .page:before,.auth-route-shell .page:after{display:none!important}

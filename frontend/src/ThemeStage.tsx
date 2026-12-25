@@ -46,7 +46,7 @@ export function ThemeStage({ children }: { children: ReactNode }) {
   return (
     <div className="theme-stage">
       <header className="app-nav">
-        <a className="sinopia-mark" href="/" aria-label="Sinopia home"><span>S</span><img src="/media/hex-ball.svg" alt="" /><span className="sinopia-mark__word">Sinopia</span></a>
+        <a className="sinopia-mark sinopia-mark--lockup" href="/" aria-label="Sinopia home"><img src="/sinopia-lockup.svg" alt="Sinopia" /></a>
         <button
           type="button"
           className="theme-control"
